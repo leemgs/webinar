@@ -1,41 +1,7 @@
 {
-  "generated_at": "2026-11-29T12:49:09.214842+09:00",
-  "count": 133,
+  "generated_at": "2026-11-30T04:13:41.593573+09:00",
+  "count": 131,
   "webinars": [
-    {
-      "source": "dubiz",
-      "title": "AI/HPC 고성능화를 위한 전원·고속통신 솔루션",
-      "url": "https://dubiz.co.kr/Event/532",
-      "start_kst": "2026-09-30T14:00:00+09:00",
-      "end_kst": "2026-09-30T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://dubiz.co.kr/Event/532",
-      "description": "",
-      "thumbnail": "https://files.dubiz.co.kr/userfiles/images/file1788775295896.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "dubiz-f4d4f50214cb"
-    },
-    {
-      "source": "talkit",
-      "title": "흩어진 데이터를 조직의 지식으로: Enterprise AI Agent Platform 현실적 구축 전략 [라온피플]",
-      "url": "https://talkit.tv/main/events/3728",
-      "start_kst": "2026-09-30T14:00:00+09:00",
-      "end_kst": "2026-09-30T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://talkit.tv/main/events/3728",
-      "description": "",
-      "thumbnail": "",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://talkit.tv/userfiles/images/file1788785224457.jpg"
-      ],
-      "id": "talkit-c62babd2097d"
-    },
     {
       "source": "dubiz",
       "title": "AI와 함께 진화하는 물류 모빌리티 화물·차량·로봇이 하나로 이어지는 물류 모빌리티의 변화",
