@@ -182,12 +182,13 @@ cloit:
 zdnet:
   name: "ZDNet"
   base_url: "https://itsight.zdnet.co.kr"
-  # IT'Sight home: .blogs cards (실시간 웨비나 / 온디맨드 웨비나 / conference)
+  # IT'Sight home (slider + cards). The scraper also walks the full list
+  # (/list, /list/2, ...) and reads every event's own page for schedule + title.
   listing_url: "https://itsight.zdnet.co.kr/"
   requires_js: true
   requires_login: false
   scraper: zdnet
-  wait_selector: "body"         # server-rendered; .blogs cards are in the HTML
+  wait_selector: "body"         # server-rendered: everything is in the HTML
   register:
     enabled: false
     button_selector: "a:has-text('등록하기')"

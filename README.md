@@ -76,7 +76,7 @@ flowchart LR
 | `e4ds` | e4ds | https://www.e4ds.com/webinar.asp | ⚙️ 로그인 필요 |
 | `cloit` | CLOIT:ON | https://webinar.cloit.com | ⚙️ SPA, 현재 세션 없음 |
 | `chontv` | 채널온TV | https://chontv.com | 🟡 코드 작성 완료, 라이브 미검증(개발망 프록시 차단) |
-| `zdnet` | ZDNet IT'Sight | https://itsight.zdnet.co.kr | ✅ 홈 카드(실시간 웨비나·컨퍼런스, 온디맨드 제외) + 예정 웨비나 상세(경품) |
+| `zdnet` | ZDNet IT'Sight | https://itsight.zdnet.co.kr | ✅ 홈(슬라이더·카드)과 전체 목록(`/list/N`)에서 일정을 모두 찾고, 각 행사 페이지에서 일시·제목(부제 포함)·경품을 읽음. 온디맨드 녹화 제외, 못 읽은 항목은 로그에 경고 |
 
 > ✅ 4개 사이트는 실제 사이트에서 정상 수집을 확인했습니다.
 > 🟡 두비즈(`/onoffmix/` → `/Event/NNN`)와 채널온TV(`/{채널}/{id}`)는 관찰된 구조로

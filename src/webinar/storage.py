@@ -10,6 +10,9 @@ from .models import Webinar
 
 KST = ZoneInfo("Asia/Seoul")
 
+# how long a finished webinar stays in the dataset (scrapers use it as their window)
+KEEP_DAYS = 60
+
 
 def load_webinars() -> list[Webinar]:
     if not WEBINARS_JSON.exists():
@@ -63,7 +66,7 @@ def merge(existing: list[Webinar], scraped: list[Webinar]) -> list[Webinar]:
     return list(by_id.values())
 
 
-def prune_past(webinars: list[Webinar], keep_days: int = 60) -> list[Webinar]:
+def prune_past(webinars: list[Webinar], keep_days: int = KEEP_DAYS) -> list[Webinar]:
     """Drop webinars that ended more than keep_days ago (keeps recent history)."""
     cutoff = datetime.now(KST) - timedelta(days=keep_days)
     out = []
