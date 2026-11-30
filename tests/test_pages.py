@@ -53,3 +53,15 @@ def test_access_config_holds_only_a_sha256_digest():
     assert cfg["algorithm"] == "SHA-256" and isinstance(cfg["version"], int)
     digests = [cfg["digest"]] if isinstance(cfg["digest"], str) else cfg["digest"]
     assert digests and all(re.fullmatch(r"[0-9a-f]{64}", d) for d in digests)
+
+
+def test_site_script_never_reads_the_viewers_local_time():
+    """Dates are Korea time for every visitor: only the UTC-based kst() helper may read fields."""
+    import re
+
+    js = (ROOT / "docs/assets/app.js").read_text(encoding="utf-8")
+    local = re.findall(
+        r"\.(getFullYear|getMonth|getDate|getDay|getHours|getMinutes|getSeconds|setMonth|setDate|setHours)\(|"
+        r"toLocale\w*String|toDateString|getTimezoneOffset", js)
+    assert not local, f"local-time calls in app.js: {local}"
+    assert "const KST_MS" in js and "getUTCHours" in js

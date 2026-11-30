@@ -16,7 +16,7 @@ from html import escape
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-ASSET_VERSION = 14  # bump to bust browser caches of assets/app.js, site.js + style.css
+ASSET_VERSION = 15  # bump to bust browser caches of assets/app.js, site.js + style.css
 
 # (key, menu label, page title, description)
 VIEWS = [
@@ -140,6 +140,7 @@ def page(view: str) -> str:
   <footer class="site-footer">
     <div class="wrap">
       <p>매일 자동 수집 · <a href="https://github.com/leemgs/webinar" id="repo-link">webinar</a></p>
+      <p class="disclaimer">모든 일정 시간은 접속 위치와 관계없이 <b>한국 표준시(KST, UTC+9)</b> 기준입니다.</p>
       <p class="disclaimer">일정·경품 정보는 각 사이트 기준이며 변경될 수 있습니다. 정확한 내용은 원문 링크에서 확인하세요.</p>
     </div>
   </footer>

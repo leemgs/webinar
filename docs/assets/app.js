@@ -52,6 +52,22 @@ function classify(w) {
   return CATEGORIES[CATEGORIES.length - 1]; // 기타
 }
 
+// --- Korea time ---------------------------------------------------------------
+// Every date and time on the site is Korea Standard Time (UTC+9, no daylight
+// saving), whatever the viewer's own time zone is: a 14:00 KST webinar reads
+// 14:00 — on the same day — from anywhere. A real instant is turned into its
+// KST wall-clock fields by shifting +9 h and reading the UTC getters, which do
+// not depend on the browser's zone.
+const KST_MS = 9 * 60 * 60 * 1000;
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+function kst(d) { // Date → { y, m (0-based), d, h, mi, wd }
+  const s = new Date(d.getTime() + KST_MS);
+  return { y: s.getUTCFullYear(), m: s.getUTCMonth(), d: s.getUTCDate(),
+           h: s.getUTCHours(), mi: s.getUTCMinutes(), wd: s.getUTCDay() };
+}
+const kstMonthOf = (d) => { const k = kst(d); return { y: k.y, m: k.m }; };
+
 // --- state ------------------------------------------------------------------
 // each menu is its own page (dashboard/, calendar/, list/); the page says which
 // view it shows and where the site root is (for webinars.json / webinars.ics)
@@ -61,7 +77,7 @@ const ROOT = PAGE.root || "./";
 const state = {
   webinars: [],
   view: PAGE.view || "calendar",
-  cursor: new Date(),
+  cursor: kstMonthOf(new Date()), // calendar month shown (KST): { y, m (0-based) }
   activeSources: new Set(Object.keys(SOURCES)),
   activePrizes: new Set(), // empty = no prize filter
   // dashboard: month picked per card ("" = all months), kept in the URL
@@ -79,7 +95,8 @@ const state = {
 // --- helpers ----------------------------------------------------------------
 const $ = (sel) => document.querySelector(sel);
 const pad = (n) => String(n).padStart(2, "0");
-const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const ymd = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`; // m is 0-based
+const dayKey = (d) => { const k = kst(d); return ymd(k.y, k.m, k.d); }; // KST day of an instant
 
 function parseDate(iso) {
   if (!iso) return null;
@@ -93,14 +110,15 @@ const isDateOnly = (iso) => typeof iso === "string" && iso.slice(11, 19) === "00
 function fmtTime(iso) {
   const d = parseDate(iso);
   if (!d || isDateOnly(iso)) return "시간 미정";
-  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const k = kst(d);
+  return `${pad(k.h)}:${pad(k.mi)}`;
 }
 
 function fmtDateTime(iso) {
   const d = parseDate(iso);
   if (!d) return "일정 미정";
-  const wd = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
-  return `${d.getMonth() + 1}월 ${d.getDate()}일 (${wd}) ${fmtTime(iso)}`;
+  const k = kst(d);
+  return `${k.m + 1}월 ${k.d}일 (${WEEKDAYS[k.wd]}) ${fmtTime(iso)}`;
 }
 
 function passesFilter(w) {
@@ -163,8 +181,7 @@ function renderFilters() {
 function renderCalendar() {
   const grid = $("#calendar-grid");
   grid.innerHTML = "";
-  const y = state.cursor.getFullYear();
-  const m = state.cursor.getMonth();
+  const { y, m } = state.cursor;
   $("#cal-title").textContent = `${y}년 ${m + 1}월`;
 
   const byDay = {};
@@ -174,9 +191,9 @@ function renderCalendar() {
     (byDay[dayKey(d)] = byDay[dayKey(d)] || []).push(w);
   }
 
-  const first = new Date(y, m, 1);
-  const startPad = first.getDay();
-  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  // pure calendar arithmetic in UTC: independent of the viewer's zone
+  const startPad = new Date(Date.UTC(y, m, 1)).getUTCDay();
+  const daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
   const todayKey = dayKey(new Date());
 
   for (let i = 0; i < startPad; i++) {
@@ -186,12 +203,12 @@ function renderCalendar() {
   }
 
   for (let day = 1; day <= daysInMonth; day++) {
-    const date = new Date(y, m, day);
-    const k = dayKey(date);
+    const weekday = (startPad + day - 1) % 7;
+    const k = ymd(y, m, day);
     const cell = document.createElement("div");
     cell.className = "cal-cell";
-    if (date.getDay() === 0) cell.classList.add("sun");
-    if (date.getDay() === 6) cell.classList.add("sat");
+    if (weekday === 0) cell.classList.add("sun");
+    if (weekday === 6) cell.classList.add("sat");
     if (k === todayKey) cell.classList.add("today");
 
     const num = document.createElement("div");
@@ -245,10 +262,9 @@ function renderList() {
     }
     const isToday = k === todayKey;
     if (isToday) wrap.classList.add("today-group");  // highlight today's webinars
-    const d = parseDate(groups[k][0].start_kst);
-    const wd = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+    const kd = kst(parseDate(groups[k][0].start_kst));
     const h = document.createElement("h3");
-    h.textContent = `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()} (${wd})`;
+    h.textContent = `${kd.y}. ${kd.m + 1}. ${kd.d} (${WEEKDAYS[kd.wd]})`;
     if (isToday) h.innerHTML = escapeHtml(h.textContent) + ' <span class="today-badge">오늘</span>';
     wrap.appendChild(h);
 
@@ -280,7 +296,7 @@ function renderList() {
 }
 
 // --- dashboard --------------------------------------------------------------
-function monthKey(iso) { const d = parseDate(iso); return d ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}` : null; }
+function monthKey(iso) { const d = parseDate(iso); if (!d) return null; const k = kst(d); return `${k.y}-${pad(k.m + 1)}`; }
 
 // horizontal bar chart: rows = [{name, value, color}] (label carries identity,
 // value is direct-labeled — satisfies the light-mode contrast relief rule)
@@ -355,9 +371,9 @@ function renderDashboard() {
   const all = state.webinars;
   if (!all.length) { box.innerHTML = '<p class="empty">표시할 데이터가 없습니다.</p>'; return; }
 
-  const now = new Date();
-  const todayKey = dayKey(now);
-  const thisMonth = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
+  const now = kst(new Date()); // today in Korea
+  const todayKey = ymd(now.y, now.m, now.d);
+  const thisMonth = `${now.y}-${pad(now.m + 1)}`;
   const upcoming = all.filter((w) => (w.start_kst || "") && dayKey(parseDate(w.start_kst) || new Date(0)) >= todayKey);
   const activeSites = new Set(all.map((w) => w.source));
   const thisMonthCount = all.filter((w) => monthKey(w.start_kst) === thisMonth).length;
@@ -451,7 +467,7 @@ function renderDashboard() {
   }
   const yearCols = Object.keys(byYear).sort().map((y) => {
     const parts = Object.entries(byYear[y]).map(([k, v]) => ({ key: k, value: v }));
-    return { label: `${y}년`, value: parts.reduce((n, p) => n + p.value, 0), current: y === String(now.getFullYear()), parts };
+    return { label: `${y}년`, value: parts.reduce((n, p) => n + p.value, 0), current: y === String(now.y), parts };
   });
 
   const STACK_CARDS = {
@@ -718,9 +734,14 @@ function escapeHtml(s) {
 // --- init -------------------------------------------------------------------
 function bindEvents() {
   if (state.view === "calendar") {
-    $("#prev-month").onclick = () => { state.cursor.setMonth(state.cursor.getMonth() - 1); render(); };
-    $("#next-month").onclick = () => { state.cursor.setMonth(state.cursor.getMonth() + 1); render(); };
-    $("#today-btn").onclick = () => { state.cursor = new Date(); render(); };
+    const shiftMonth = (by) => {
+      const t = state.cursor.y * 12 + state.cursor.m + by;
+      state.cursor = { y: Math.floor(t / 12), m: t % 12 };
+      render();
+    };
+    $("#prev-month").onclick = () => shiftMonth(-1);
+    $("#next-month").onclick = () => shiftMonth(1);
+    $("#today-btn").onclick = () => { state.cursor = kstMonthOf(new Date()); render(); };
   }
   document.querySelectorAll("[data-close]").forEach((el) => (el.onclick = closeModal));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
@@ -734,15 +755,16 @@ async function load() {
     const data = await res.json();
     state.webinars = data.webinars || data || [];
     if (data.generated_at) {
-      const d = new Date(data.generated_at);
-      $("#updated").textContent = `업데이트: ${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      const k = kst(new Date(data.generated_at));
+      $("#updated").textContent = `업데이트: ${k.y}.${pad(k.m + 1)}.${pad(k.d)} ${pad(k.h)}:${pad(k.mi)} KST`;
     }
     // jump cursor to the earliest upcoming webinar's month, if any
+    const todayKey = dayKey(new Date());
     const upcoming = state.webinars
       .map((w) => parseDate(w.start_kst))
-      .filter((d) => d && d >= new Date(new Date().toDateString()))
+      .filter((d) => d && dayKey(d) >= todayKey)
       .sort((a, b) => a - b);
-    if (upcoming.length) state.cursor = new Date(upcoming[0].getFullYear(), upcoming[0].getMonth(), 1);
+    if (upcoming.length) state.cursor = kstMonthOf(upcoming[0]);
   } catch (e) {
     console.error("failed to load webinars.json", e);
     $("#updated").textContent = "데이터를 불러오지 못했습니다.";
