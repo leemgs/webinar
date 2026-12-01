@@ -1,23 +1,7 @@
 {
-  "generated_at": "2026-12-01T09:08:25.592468+09:00",
-  "count": 130,
+  "generated_at": "2026-12-01T20:51:52.875007+09:00",
+  "count": 129,
   "webinars": [
-    {
-      "source": "dubiz",
-      "title": "AW 2027 베스트 솔루션 데이 3탄 : AI팩토리 [Minitab Korea, 에임시스템, Octave, KSTEC]",
-      "url": "https://dubiz.co.kr/Event/516",
-      "start_kst": "2026-10-02T13:30:00+09:00",
-      "end_kst": "2026-10-02T14:30:00+09:00",
-      "host": "",
-      "register_url": "https://dubiz.co.kr/Event/516",
-      "description": "",
-      "thumbnail": "https://files.dubiz.co.kr/userfiles/images/file1786553625692.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "dubiz-6cb69539c070"
-    },
     {
       "source": "chontv",
       "title": "위협 인텔리전스 실전 활용 전략 AI 시대, 적의 공격을 이해하는 가장 효과적인 방법",
@@ -1639,9 +1623,7 @@
       "tags": [],
       "registered": false,
       "prizes": [],
-      "prize_images": [
-        "https://files.dubiz.co.kr/userfiles/images/file1795002247822.jpg"
-      ],
+      "prize_images": [],
       "id": "dubiz-50b879041d43"
     },
     {
