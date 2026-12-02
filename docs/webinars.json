@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T20:51:52.875007+09:00",
+  "generated_at": "2026-12-02T17:43:55.967457+09:00",
   "count": 129,
   "webinars": [
     {
@@ -1704,9 +1704,7 @@
       "tags": [],
       "registered": false,
       "prizes": [],
-      "prize_images": [
-        "https://files.dubiz.co.kr/userfiles/images/file1794411607694.png"
-      ],
+      "prize_images": [],
       "id": "dubiz-1658533ccd2f"
     },
     {
@@ -2215,7 +2213,7 @@
       "registered": false,
       "prizes": [],
       "prize_images": [
-        "https://talkit.tv/userfiles/images/file1796052557638.jpg"
+        "https://talkit.tv/userfiles/images/file1796209344206.jpg"
       ],
       "id": "talkit-3a6c9242d6e2"
     },
@@ -2265,7 +2263,7 @@
       "registered": false,
       "prizes": [],
       "prize_images": [
-        "https://talkit.tv/userfiles/images/file1794235461545.jpg"
+        "https://talkit.tv/userfiles/images/file1796221692318.jpg"
       ],
       "id": "talkit-1919e1b7d471"
     },
@@ -2296,7 +2294,7 @@
       "host": "Microchip Technology Inc.",
       "register_url": "https://www.e4ds.com/webinar_detail.asp?idx=1048",
       "description": "",
-      "thumbnail": "https://cdn.e4ds.com/uploads/2026-11-25/518d3313be52cbe6.png",
+      "thumbnail": "https://cdn.e4ds.com/uploads/2026-11-25/bde7cf579d615940_w720.jpg",
       "tags": [],
       "registered": false,
       "prizes": [],
