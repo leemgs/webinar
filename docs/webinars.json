@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T03:17:11.649133+09:00",
-  "count": 129,
+  "generated_at": "2026-12-03T22:20:59.060248+09:00",
+  "count": 131,
   "webinars": [
     {
       "source": "chontv",
@@ -2286,6 +2286,40 @@
       "id": "talkit-ed8b8d5f3674"
     },
     {
+      "source": "talkit",
+      "title": "Simcenter SimLab으로 완성하는 전동기 설계 · 해석 - 전자기장부터 멀티피직스까지",
+      "url": "https://talkit.tv/main/events/3745",
+      "start_kst": "2027-01-13T14:00:00+09:00",
+      "end_kst": "2027-01-13T15:00:00+09:00",
+      "host": "",
+      "register_url": "https://talkit.tv/main/events/3745",
+      "description": "",
+      "thumbnail": "",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://talkit.tv/userfiles/images/file1795526697315.jpg"
+      ],
+      "id": "talkit-094503913d43"
+    },
+    {
+      "source": "e4ds",
+      "title": "800VDC 시대의 AI 서버 전원 설계 ~ 230VAC에서 800VDC로, 변화하는 회로 방식과 파워 디바이스 선정 ~",
+      "url": "https://www.e4ds.com/webinar_detail.asp?idx=1049",
+      "start_kst": "2027-01-14T10:30:00+09:00",
+      "end_kst": "2027-01-14T12:00:00+09:00",
+      "host": "ROHM",
+      "register_url": "https://www.e4ds.com/webinar_detail.asp?idx=1049",
+      "description": "",
+      "thumbnail": "https://cdn.e4ds.com/uploads/2026-12-03/d8231d17d566de17_w720.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [],
+      "id": "e4ds-f2bb72d694ce"
+    },
+    {
       "source": "e4ds",
       "title": "SDV 시대의 엣지 커넥티비티: 카메라와 디스플레이 연결을 위한 개방형 표준 ASA Motion Link(ASA-ML)",
       "url": "https://www.e4ds.com/webinar_detail.asp?idx=1048",
@@ -2294,7 +2328,7 @@
       "host": "Microchip Technology Inc.",
       "register_url": "https://www.e4ds.com/webinar_detail.asp?idx=1048",
       "description": "",
-      "thumbnail": "https://cdn.e4ds.com/uploads/2026-11-25/bde7cf579d615940_w720.jpg",
+      "thumbnail": "https://cdn.e4ds.com/uploads/2026-11-25/518d3313be52cbe6.png",
       "tags": [],
       "registered": false,
       "prizes": [],
