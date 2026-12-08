@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T09:33:29.483567+09:00",
-  "count": 130,
+  "generated_at": "2026-12-08T17:16:49.771063+09:00",
+  "count": 131,
   "webinars": [
     {
       "source": "e4ds",
@@ -1817,10 +1817,10 @@
       "url": "https://www.allshowtv.com/detail.html?idx=1773",
       "start_kst": "2026-12-08T15:00:00+09:00",
       "end_kst": "2026-12-08T16:30:00+09:00",
-      "host": "",
+      "host": "한국마이크로소프트",
       "register_url": "https://www.allshowtv.com/detail.html?idx=1773",
       "description": "",
-      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/11/09/main_09113458746026.jpg",
+      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/11/09/main_09113458469261.jpg",
       "tags": [],
       "registered": false,
       "prizes": [],
@@ -1874,6 +1874,24 @@
       "prizes": [],
       "prize_images": [],
       "id": "chontv-ae7788f12b75"
+    },
+    {
+      "source": "allshowtv",
+      "title": "같은 공격, 다른 결과: Elastic AlertZero로 만드는 에이전틱 SOC",
+      "url": "https://www.allshowtv.com/detail.html?idx=1772",
+      "start_kst": "2026-12-09T15:00:00+09:00",
+      "end_kst": "2026-12-09T16:00:00+09:00",
+      "host": "",
+      "register_url": "https://www.allshowtv.com/detail.html?idx=1772",
+      "description": "",
+      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/11/06/main_06100534469192.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://img.etnews.com/allshowtv/tmp_upload/2026/11/05/main_05163652563055.jpg"
+      ],
+      "id": "allshowtv-1fd4cefe695f"
     },
     {
       "source": "e4ds",
