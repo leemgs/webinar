@@ -1,23 +1,7 @@
 {
-  "generated_at": "2026-12-07T13:19:54.275867+09:00",
-  "count": 131,
+  "generated_at": "2026-12-08T09:33:29.483567+09:00",
+  "count": 130,
   "webinars": [
-    {
-      "source": "chontv",
-      "title": "위협 인텔리전스 실전 활용 전략 AI 시대, 적의 공격을 이해하는 가장 효과적인 방법",
-      "url": "https://chontv.com/event/1286",
-      "start_kst": "2026-10-08T14:00:00+09:00",
-      "end_kst": "2026-10-08T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://chontv.com/event/1286",
-      "description": "",
-      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_c7c0d5060dcd1b8ebbb0b1e59cbfef60.png?u=1791444446",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "chontv-fe60ab135909"
-    },
     {
       "source": "e4ds",
       "title": "차세대 AI 데이터센터를 위한 CDU 센싱·제어 솔루션과 액체 냉각 기술",
