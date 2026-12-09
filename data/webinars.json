@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T07:26:11.489957+09:00",
-  "count": 131,
+  "generated_at": "2026-12-09T16:47:00.891361+09:00",
+  "count": 132,
   "webinars": [
     {
       "source": "e4ds",
@@ -1881,10 +1881,10 @@
       "url": "https://www.allshowtv.com/detail.html?idx=1772",
       "start_kst": "2026-12-09T15:00:00+09:00",
       "end_kst": "2026-12-09T16:00:00+09:00",
-      "host": "",
+      "host": "Elastic",
       "register_url": "https://www.allshowtv.com/detail.html?idx=1772",
       "description": "",
-      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/11/06/main_06100534469192.jpg",
+      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/11/05/main_05163652157181.jpg",
       "tags": [],
       "registered": false,
       "prizes": [],
@@ -2152,6 +2152,24 @@
         "https://files.dubiz.co.kr/userfiles/images/file1795529520645.png"
       ],
       "id": "dubiz-0a0a6f2ac815"
+    },
+    {
+      "source": "allshowtv",
+      "title": "공공 AI 이제 실행하고, 증명하고, 생산한다",
+      "url": "https://www.allshowtv.com/detail.html?idx=1776",
+      "start_kst": "2026-12-16T15:00:00+09:00",
+      "end_kst": "2026-12-16T16:00:00+09:00",
+      "host": "",
+      "register_url": "https://www.allshowtv.com/detail.html?idx=1776",
+      "description": "",
+      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/12/01/main_01095438549521.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://img.etnews.com/allshowtv/tmp_upload/2026/12/01/main_01095438407423.jpg"
+      ],
+      "id": "allshowtv-56fadc568d6b"
     },
     {
       "source": "e4ds",
