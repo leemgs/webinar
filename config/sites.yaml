@@ -205,7 +205,29 @@ cadgraphics:
   requires_login: false
   scraper: cadgraphics
   wait_selector: "body"
+  # 사전등록: 로그인 없이 양식(모달)을 본인 정보로 채워 제출한다(registrar의 form 모드).
+  # 본인 정보는 저장소에 두지 않는다 — README "사전등록 자동 입력" 참고.
   register:
-    enabled: false
-    button_selector: "button:has-text('사전등록')"
-    confirm_selector: "button:has-text('확인')"
+    enabled: false            # 시험 등록은 `python -m webinar.registrar --site cadgraphics --enable --webinar <id>`
+    mode: form
+    open_selector: "button:has-text('사전등록')"
+    form_selector: "form[name=tv_pre_form]"
+    fields:
+      name: "form[name=tv_pre_form] input[name=name]"
+      email: "form[name=tv_pre_form] input[name=email]"
+      company: "form[name=tv_pre_form] input[name=company1]"
+      department: "form[name=tv_pre_form] input[name=company2]"
+      title: "form[name=tv_pre_form] input[name=company3]"
+      phone: "form[name=tv_pre_form] input[name=hp]"
+      zip: "form[name=tv_pre_form] input[name=zip]"
+      address: "form[name=tv_pre_form] input[name=addr1]"
+      address2: "form[name=tv_pre_form] input[name=addr2]"
+      memo: "form[name=tv_pre_form] textarea[name=memo]"
+    required: [name, email, company, department, title, phone, zip, address]
+    choose:
+      - "form[name=tv_pre_form] input[name=newsletter][value=n]"   # 뉴스레터는 받지 않음
+    consents:                  # 방송 참가에 필수인 동의만 (선택 항목은 건드리지 않음)
+      - "form[name=tv_pre_form] input[name=section_ok]"
+      - "form[name=tv_pre_form] input[name=agree1]"
+    submit_selector: "form[name=tv_pre_form] button.submit_btn"
+    already_words: ["이미 등록", "중복"]

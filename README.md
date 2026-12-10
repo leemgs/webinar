@@ -518,6 +518,34 @@ ddtube:
 셀렉터 확인 팁: 실제 로그인 페이지에서 개발자도구로 입력창/버튼의 selector 를 확인해
 `config/sites.yaml` 에 반영한 뒤 `--dry-run` 으로 점검하세요.
 
+## 사전등록 자동 입력 (양식 모드)
+
+로그인 없이 **양식(모달)에 본인 정보를 채워 제출**하는 사이트는 `register.mode: form` 으로 설정합니다
+(현재 `cadgraphics`, 기본은 `enabled: false`).
+
+**본인 정보는 저장소에 두지 않습니다.** 이 저장소는 공개이므로 이름·이메일·전화번호가 커밋되면 git 이력에 영구히 남습니다.
+`config/profile.example.yaml` 을 참고해 아래 중 한 곳에 두세요(위에서부터 우선).
+
+| 위치 | 용도 |
+|---|---|
+| 환경변수 `REGISTRANT_<필드>` (예: `REGISTRANT_PHONE`) | 필드 하나만 덮어쓰기 |
+| Secret `REGISTRANT_PROFILE_YAML` (파일 내용 통째로) | GitHub Actions(self-hosted 러너) — 권장 |
+| 환경변수 `WEBINAR_PROFILE_FILE` 이 가리키는 파일 | 러너 머신의 고정 경로(예: `~/.config/webinar/profile.yaml`) |
+| `config/profile.yaml` (`.gitignore` 제외) | 로컬 실행. 러너의 체크아웃은 매번 정리되므로 CI에는 쓸 수 없음 |
+
+동작 원칙
+- 사이트가 요구하는 **필수 동의만** 체크하고(`register.consents`), 뉴스레터 등 선택 항목은 수신하지 않음으로 둡니다.
+- 필수 항목(`register.required`)이 비어 있으면 **아무것도 제출하지 않고** 경고만 남깁니다(예: 캐드앤그래픽스는 경품 우송용 우편번호·주소가 필수).
+- 로그에는 채운 **필드 이름만** 남고 값은 남지 않습니다.
+- 등록 성공 시 `registered: true` 로 기록해 같은 방송을 다시 제출하지 않습니다.
+
+```bash
+# 양식만 채우고 제출하지 않음 (동의 체크 상태까지 확인)
+python -m webinar.registrar --site cadgraphics --enable --dry-run --webinar <웨비나 id>
+# 시험 등록: 한 사이트·한 건만 실제 제출 (sites.yaml 의 enabled 는 그대로 false)
+python -m webinar.registrar --site cadgraphics --enable --webinar <웨비나 id>
+```
+
 ## 경품 정보
 
 - 자동: `webinar/prizes.py` 가 텍스트에서 경품 키워드(설문/질문/상담/시청)를 best-effort 추출.

@@ -36,6 +36,8 @@ jobs:
       GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
       # Multiple target accounts as one YAML secret (see config/google.example.yaml)
       GOOGLE_ACCOUNTS_YAML: ${{ secrets.GOOGLE_ACCOUNTS_YAML }}
+      # Registrant details for form sign-ups (whole config/profile.yaml as one secret; see README)
+      REGISTRANT_PROFILE_YAML: ${{ secrets.REGISTRANT_PROFILE_YAML }}
       # Pace writes to avoid per-user Calendar API rate limits.
       CALENDAR_WRITE_INTERVAL_SECONDS: "1.0"
       # Per-site credentials (blank secrets => that site is skipped for registration)

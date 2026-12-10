@@ -7,6 +7,9 @@ config/accounts.yaml
 config/accounts.local.yaml
 # Local Google Calendar accounts (never commit; repo is public)
 config/google.yaml
+# Personal details used to fill webinar sign-up forms (never commit; repo is public)
+config/profile.yaml
+config/profile.local.yaml
 
 # Python
 __pycache__/
