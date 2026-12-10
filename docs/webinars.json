@@ -1,7 +1,25 @@
 {
-  "generated_at": "2026-12-10T10:31:36.647042+09:00",
-  "count": 132,
+  "generated_at": "2026-12-10T15:07:09.318725+09:00",
+  "count": 138,
   "webinars": [
+    {
+      "source": "cadgraphics",
+      "title": "산업디자인의 새로운 가능성, AI 기반 제너레이티브 디자인 실무 활용",
+      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=656",
+      "start_kst": "2026-10-12T15:00:00+09:00",
+      "end_kst": "2026-10-12T16:00:00+09:00",
+      "host": "젠디자인플랜",
+      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=656",
+      "description": "발표자: 나한범 실장(젠디자인플랜)\n산업디자인 분야에서 인공지능(AI)과 알고리즘을 활용한 제너레이티브 디자인은 단순한 엔지니어링 최적화를 넘어 디자이너가 상상하지 못한 창의적이고 독창적인 조형 발상을 가능하게 한다. 이번 방송에서는 최신 AI 기술 도입과 함께 퓨전 360(Fusion 360) 등 소프트웨어를 활용하여 실제 실무 프로젝트에 적용하는 구체적인 워크플로우와 활용 방법에 대해 실무자들에게 실질적인 도움이 될 수 있도록 다룰 예정이다. 발표자 및 사회자 안내 나한범 실장 젠디자인플랜 발표자 (현) 젠디자인플랜 디자인실 실장 제품디자인 기술사 AI 리터러시 및 AI+X 역량 향상 이러닝 과정 개발/강의 (STEP 플랫폼) AU(Autodesk University) Speaker 중소기업기술정보진흥원(TIPA) 자문위원 / 스마트제조,",
+      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/CLEQ0917114172.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/10/07/202610493420eDbNuNNF_editor_image.jpg"
+      ],
+      "id": "cadgraphics-13f05fc5b85b"
+    },
     {
       "source": "e4ds",
       "title": "차세대 AI 데이터센터를 위한 CDU 센싱·제어 솔루션과 액체 냉각 기술",
@@ -267,6 +285,24 @@
       "id": "dubiz-e0d070c73558"
     },
     {
+      "source": "cadgraphics",
+      "title": "데이터 가치를 높여 AX 시대를 여는 히든 레이어 AIDesigner tab",
+      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=655",
+      "start_kst": "2026-10-20T14:00:00+09:00",
+      "end_kst": "2026-10-20T15:00:00+09:00",
+      "host": "캐드앤그래픽스",
+      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=655",
+      "description": "발표자: 에픽 강병식 전문위원, 피도텍 최병열 연구위원\n데이터로부터 인사이트를 얻어내는 역량이 여러분의 가치를 결정합니다. AX 시대, 데이터의 가치는 어느 때보다 높아지고 있습니다. 하지만 현실의 엔지니어링 현장은 여전히 장벽에 막혀 있습니다. AIDesigner tab은 이러한 엔지니어링 비효율을 제거하여, 복잡한 전처리부터 최적 의사결정까지 한 번에 연결하는 데이터 기반 솔루션을 제공합니다.",
+      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/ICAW0956817099.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/09/08/20269112418vokyI1Qjo_editor_image.jpg"
+      ],
+      "id": "cadgraphics-4bec1193fbe9"
+    },
+    {
       "source": "talkit",
       "title": "데이터 가치를 높여 AX 시대를 여는 히든 레이어 AIDesigner tab",
       "url": "https://talkit.tv/main/events/3722",
@@ -434,6 +470,24 @@
         "https://talkit.tv/userfiles/images/file1791229266333.jpg"
       ],
       "id": "talkit-1eba9bcb89f0"
+    },
+    {
+      "source": "cadgraphics",
+      "title": "제조 AX를 이끄는 피지컬 AI와 CAE의 미래",
+      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=657",
+      "start_kst": "2026-10-26T16:00:00+09:00",
+      "end_kst": "2026-10-26T17:00:00+09:00",
+      "host": "인하대, 브이이엔지",
+      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=657",
+      "description": "발표자: 주승환 교수(인하대), 박준 CTO(브이이엔지)\nCAE와 AI 융합, 가상제품개발 등이 제조 엔지니어링 업계의 화두가 되고 있다. 이번 방송은 11월 20일 수원컨벤션센터에서 개최되는 CAE 컨퍼런스 2026의 프리뷰 방송으로 반도체 분야의 트렌드와 CAE 소프트웨어의 방향성과 향후 전망에 대해 소개한다. 또한 가상제품개발에서 디지털 트윈과 AI의 접목으로 변화해 나가는 시뮬레이션 기술 트렌드와 AI 에이전트 적용 사례에 대해서도 다루어볼 예정이다.",
+      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/RSXF1018467954.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/10/21/202610565720TU3T2tSXcA_editor_image.jpg"
+      ],
+      "id": "cadgraphics-6facd13d2ec7"
     },
     {
       "source": "talkit",
@@ -1246,6 +1300,24 @@
       "id": "talkit-95889c5fd32f"
     },
     {
+      "source": "cadgraphics",
+      "title": "기획자의 시대가 온다: 바이브코딩과 제조 DX 생존 전략",
+      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=658",
+      "start_kst": "2026-11-23T17:00:00+09:00",
+      "end_kst": "2026-11-23T18:00:00+09:00",
+      "host": "디원 상무 / CNGTV 전문위원",
+      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=658",
+      "description": "발표자: 류용효(디원 상무 / CNGTV 전문위원)\nAI 기술이 일상화된 전환의 시대, 기획자와 제조기업은 무엇을 준비해야 할까. 이번 방송에서는 8개월간의 AI 및 바이브코딩 학습 기록을 담은 도서 『기획자의 시대가 온다』의 집필 여정을 공유한다. 이어 제조업의 핵심인 PLM 구축에 있어 기본 기능인 OOTB(Out-of-the-Box)를 우선 활용하고, 세 차례의 PoV(가치 검증)를 거쳐 OOTB 적용률을 90%까지 끌어올린 실제 조선기자재산업 프로젝트의 성공 노하우를 짚어본다. 나아가 제조기업이 실질적인 AI 도입 업무를 선정하고 성과로 연결하는 구체적인 실무 전략을 제시한다.",
+      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/HJVJ1053435773.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/10/30/202610541821OhGssgKxgH_editor_image.jpg"
+      ],
+      "id": "cadgraphics-2b3451436d87"
+    },
+    {
       "source": "e4ds",
       "title": "AI로 달라지는 엔지니어링 워크플로: 설계부터 검증까지",
       "url": "https://www.e4ds.com/webinar_detail.asp?idx=1039",
@@ -2016,6 +2088,24 @@
       "id": "dubiz-7fe310820b3d"
     },
     {
+      "source": "cadgraphics",
+      "title": "AX 시대 기업과 전문가의 책 쓰기 방법과 노하우",
+      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=659",
+      "start_kst": "2026-12-14T15:00:00+09:00",
+      "end_kst": "2026-12-14T16:00:00+09:00",
+      "host": "피플그로쓰컨설팅",
+      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=659",
+      "description": "발표자: 오성호 대표(피플그로쓰컨설팅)\n제조 현장과 컨설팅 현장에서 쌓은 경험은 그대로 한 권의 책이 될 수 있다. AX 시대에 기업의 암묵지와 전문가가 지식을 책으로 정리하는 방법을, 직접 개발한 PG 북스튜디오 화면으로 보여 드린다. 기획서와 목차에서 시작해 자료 점검, 원고, 표지와 전자책 파일까지 한 권이 완성되는 흐름을 짚는다. 그리고 AI와 함께 도서 집필을 할 때 저자가 끝까지 붙잡아야 할 것, 곧 독자에게 전하고 싶은 저자만의 이야기를 함께 이야기한다.",
+      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/RQLL1136054426.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/11/25/202611515410wK6HvnBdpZ_editor_image.jpg"
+      ],
+      "id": "cadgraphics-c1f5bbf9f971"
+    },
+    {
       "source": "dubiz",
       "title": "[팔로우업 웨비나] 2026 AI자율제조혁신 컨퍼런스 in 대구",
       "url": "https://dubiz.co.kr/Event/561",
@@ -2338,6 +2428,24 @@
       "prizes": [],
       "prize_images": [],
       "id": "e4ds-f2bb72d694ce"
+    },
+    {
+      "source": "cadgraphics",
+      "title": "AI와 함께 진화하는 설계·제조 플랫폼, Autodesk Fusion",
+      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=660",
+      "start_kst": "2027-01-14T14:00:00+09:00",
+      "end_kst": "2027-01-14T15:00:00+09:00",
+      "host": "오토데스크 코리아",
+      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=660",
+      "description": "발표자: 성진호 수석, 이원기 수석(오토데스크 코리아)\n– Agentic AI가 바꾸는 엔지니어링과 제조 AI가 질문에 답하는 것을 넘어 실제 설계와 제조 업무를 지원하는 시대로 발전하고 있습니다. 이번 웨비나에서는 설계, 해석, 제조 및 데이터 관리가 하나의 환경에서 연결되는 Autodesk Fusion의 플랫폼 가치와 Autodesk Assistant 및 MCP를 활용한 다양한 Agentic AI 사례를 소개합니다. 3D 모델링, 조립품 설계, 도면 자동화, 역설계, 유한요소해석(FEM)부터 CAM 및 제조 자동화까지 AI가 엔지니어링 업무에 어떻게 활용될 수 있는지 살펴봅니다. 또한 기업이 축적해 온 설계·제조 데이터와 전문가의 노하우를 AI에 활용하는 방법을 소개하고, AI 시대에 변화하는 엔지니어의 업무 방식과 역할에 대해 이야기합니다.",
+      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/THLO1222537226.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/12/10/202612413414vLj9ZhV1Yn_editor_image.jpg"
+      ],
+      "id": "cadgraphics-8a545644d68b"
     },
     {
       "source": "e4ds",
