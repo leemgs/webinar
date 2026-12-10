@@ -64,6 +64,8 @@ def merge_and_save(scraped: list, publish: bool = True) -> list:
     # webinars registered by hand for sites that block CI (scraped data wins)
     merged = manual.apply_manual(merged, manual.load_manual())
     merged = storage.prune_past(merged)
+    # one broadcast listed by two sites (CNG TV + 토크아이티) is one entry
+    merged = storage.merge_syndicated(merged)
     storage.save_webinars(merged)
     log.info("saved %d webinars -> %s", len(merged), WEBINARS_JSON)
     if publish:

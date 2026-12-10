@@ -77,7 +77,7 @@ flowchart LR
 | `cloit` | CLOIT:ON | https://webinar.cloit.com | ⚙️ SPA, 현재 세션 없음 |
 | `chontv` | 채널온TV | https://chontv.com | 🟡 코드 작성 완료, 라이브 미검증(개발망 프록시 차단) |
 | `zdnet` | ZDNet IT'Sight | https://itsight.zdnet.co.kr | ✅ 홈(슬라이더·카드)과 전체 목록(`/list/N`)에서 일정을 모두 찾고, 각 행사 페이지에서 일시·제목(부제 포함)·경품을 읽음. 온디맨드 녹화 제외, 못 읽은 항목은 로그에 경고 |
-| `cadgraphics` | 캐드앤그래픽스 (CNG TV) | https://www.cadgraphics.co.kr/index.php?pages=tv&sub=tv01 | ✅ 방송리스트(서버 렌더링, 행사일 최신순 16개/페이지)를 `&no=16`… 로 보존 기간 이전 페이지까지 따라가며 제목·발표자·일시를 읽고, 상세 페이지에서 소개·경품 배너를 보강. 못 읽은 카드는 경고 로그로 남김 |
+| `cadgraphics` | 캐드앤그래픽스 (CNG TV) | https://www.cadgraphics.co.kr/index.php?pages=tv&sub=tv01 | ✅ 방송리스트(서버 렌더링, 행사일 최신순 16개/페이지)를 `&no=16`… 로 보존 기간 이전 페이지까지 따라가며 제목·발표자·일시를 읽고, 상세 페이지에서 소개·경품 배너를 보강. 못 읽은 카드는 경고 로그로 남김. CNG TV는 토크아이티와 함께 제작·송출해 같은 방송이 두 사이트에 올라오므로, 제목·시작 시각이 같으면 하나(토크아이티)로 합치고 빈 필드(주최·소개·썸네일)는 채움([`storage.SYNDICATED`](src/webinar/storage.py)) |
 
 > ✅ 4개 사이트는 실제 사이트에서 정상 수집을 확인했습니다.
 > 🟡 두비즈(`/onoffmix/` → `/Event/NNN`)와 채널온TV(`/{채널}/{id}`)는 관찰된 구조로

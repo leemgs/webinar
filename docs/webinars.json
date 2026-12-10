@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T15:07:09.318725+09:00",
-  "count": 138,
+  "generated_at": "2026-12-10T18:44:29.616758+09:00",
+  "count": 136,
   "webinars": [
     {
       "source": "cadgraphics",
@@ -285,33 +285,15 @@
       "id": "dubiz-e0d070c73558"
     },
     {
-      "source": "cadgraphics",
-      "title": "데이터 가치를 높여 AX 시대를 여는 히든 레이어 AIDesigner tab",
-      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=655",
-      "start_kst": "2026-10-20T14:00:00+09:00",
-      "end_kst": "2026-10-20T15:00:00+09:00",
-      "host": "캐드앤그래픽스",
-      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=655",
-      "description": "발표자: 에픽 강병식 전문위원, 피도텍 최병열 연구위원\n데이터로부터 인사이트를 얻어내는 역량이 여러분의 가치를 결정합니다. AX 시대, 데이터의 가치는 어느 때보다 높아지고 있습니다. 하지만 현실의 엔지니어링 현장은 여전히 장벽에 막혀 있습니다. AIDesigner tab은 이러한 엔지니어링 비효율을 제거하여, 복잡한 전처리부터 최적 의사결정까지 한 번에 연결하는 데이터 기반 솔루션을 제공합니다.",
-      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/ICAW0956817099.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/09/08/20269112418vokyI1Qjo_editor_image.jpg"
-      ],
-      "id": "cadgraphics-4bec1193fbe9"
-    },
-    {
       "source": "talkit",
       "title": "데이터 가치를 높여 AX 시대를 여는 히든 레이어 AIDesigner tab",
       "url": "https://talkit.tv/main/events/3722",
       "start_kst": "2026-10-20T14:00:00+09:00",
       "end_kst": "2026-10-20T15:00:00+09:00",
-      "host": "",
+      "host": "캐드앤그래픽스",
       "register_url": "https://talkit.tv/main/events/3722",
-      "description": "",
-      "thumbnail": "",
+      "description": "발표자: 에픽 강병식 전문위원, 피도텍 최병열 연구위원\n데이터로부터 인사이트를 얻어내는 역량이 여러분의 가치를 결정합니다. AX 시대, 데이터의 가치는 어느 때보다 높아지고 있습니다. 하지만 현실의 엔지니어링 현장은 여전히 장벽에 막혀 있습니다. AIDesigner tab은 이러한 엔지니어링 비효율을 제거하여, 복잡한 전처리부터 최적 의사결정까지 한 번에 연결하는 데이터 기반 솔루션을 제공합니다.",
+      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/ICAW0956817099.jpg",
       "tags": [],
       "registered": false,
       "prizes": [],
@@ -472,33 +454,15 @@
       "id": "talkit-1eba9bcb89f0"
     },
     {
-      "source": "cadgraphics",
-      "title": "제조 AX를 이끄는 피지컬 AI와 CAE의 미래",
-      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=657",
-      "start_kst": "2026-10-26T16:00:00+09:00",
-      "end_kst": "2026-10-26T17:00:00+09:00",
-      "host": "인하대, 브이이엔지",
-      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=657",
-      "description": "발표자: 주승환 교수(인하대), 박준 CTO(브이이엔지)\nCAE와 AI 융합, 가상제품개발 등이 제조 엔지니어링 업계의 화두가 되고 있다. 이번 방송은 11월 20일 수원컨벤션센터에서 개최되는 CAE 컨퍼런스 2026의 프리뷰 방송으로 반도체 분야의 트렌드와 CAE 소프트웨어의 방향성과 향후 전망에 대해 소개한다. 또한 가상제품개발에서 디지털 트윈과 AI의 접목으로 변화해 나가는 시뮬레이션 기술 트렌드와 AI 에이전트 적용 사례에 대해서도 다루어볼 예정이다.",
-      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/RSXF1018467954.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/10/21/202610565720TU3T2tSXcA_editor_image.jpg"
-      ],
-      "id": "cadgraphics-6facd13d2ec7"
-    },
-    {
       "source": "talkit",
       "title": "제조 AX를 이끄는 피지컬 AI와 CAE의 미래",
       "url": "https://talkit.tv/main/events/3626",
       "start_kst": "2026-10-26T16:00:00+09:00",
       "end_kst": "2026-10-26T17:00:00+09:00",
-      "host": "",
+      "host": "인하대, 브이이엔지",
       "register_url": "https://talkit.tv/main/events/3626",
-      "description": "",
-      "thumbnail": "",
+      "description": "발표자: 주승환 교수(인하대), 박준 CTO(브이이엔지)\nCAE와 AI 융합, 가상제품개발 등이 제조 엔지니어링 업계의 화두가 되고 있다. 이번 방송은 11월 20일 수원컨벤션센터에서 개최되는 CAE 컨퍼런스 2026의 프리뷰 방송으로 반도체 분야의 트렌드와 CAE 소프트웨어의 방향성과 향후 전망에 대해 소개한다. 또한 가상제품개발에서 디지털 트윈과 AI의 접목으로 변화해 나가는 시뮬레이션 기술 트렌드와 AI 에이전트 적용 사례에 대해서도 다루어볼 예정이다.",
+      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/RSXF1018467954.jpg",
       "tags": [],
       "registered": false,
       "prizes": [],

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import logging
+import re
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -9,6 +11,8 @@ from .config import DATA_DIR, WEBINARS_JSON
 from .models import Webinar
 
 KST = ZoneInfo("Asia/Seoul")
+
+log = logging.getLogger(__name__)
 
 # how long a finished webinar stays in the dataset (scrapers use it as their window)
 KEEP_DAYS = 60
@@ -81,4 +85,57 @@ def prune_past(webinars: list[Webinar], keep_days: int = KEEP_DAYS) -> list[Webi
             continue
         if start >= cutoff:
             out.append(w)
+    return out
+
+
+# A broadcast that two sites both list: {source that is dropped: source that is kept}.
+# CNG TV (캐드앤그래픽스) is produced with 토크아이티, which lists the same broadcast
+# (same title, same start) — one calendar entry is enough.
+SYNDICATED = {"cadgraphics": "talkit"}
+_FILL = ("host", "description", "thumbnail", "prize_images")
+
+
+def _title_key(title: str) -> str:
+    return re.sub(r"[\W_]+", "", title or "").lower()
+
+
+def _same_title(a: str, b: str) -> bool:
+    """Equal, ignoring spaces/punctuation/case — or one holds the other ("[회사]" suffixes)."""
+    ka, kb = _title_key(a), _title_key(b)
+    if not ka or not kb:
+        return False
+    short, long_ = sorted((ka, kb), key=len)
+    return short == long_ or (len(short) >= 8 and short in long_)
+
+
+def merge_syndicated(webinars: list[Webinar]) -> list[Webinar]:
+    """Fold a broadcast listed by two sites into the kept site's record.
+
+    The dropped site's record is removed when the kept site has the same title
+    and start (to the minute); whatever the kept record lacks (host, description,
+    thumbnail, prize images) is filled in from it. Runs on every save, so a
+    dropped site's re-scraped record never comes back.
+    """
+    kept: dict[tuple[str, str], list[Webinar]] = {}
+    for w in webinars:
+        if w.source in SYNDICATED.values() and w.start_kst:
+            kept.setdefault((w.source, w.start_kst[:16]), []).append(w)
+    out: list[Webinar] = []
+    folded: dict[str, int] = {}
+    for w in webinars:
+        target = SYNDICATED.get(w.source)
+        twin = None
+        if target and w.start_kst:
+            twin = next((t for t in kept.get((target, w.start_kst[:16]), [])
+                         if _same_title(t.title, w.title)), None)
+        if not twin:
+            out.append(w)
+            continue
+        for field in _FILL:
+            if not getattr(twin, field) and getattr(w, field):
+                setattr(twin, field, getattr(w, field))
+        twin.registered = twin.registered or w.registered
+        folded[f"{w.source}->{target}"] = folded.get(f"{w.source}->{target}", 0) + 1
+    for pair, n in folded.items():
+        log.info("merged %d duplicate broadcast(s) (%s)", n, pair)
     return out
