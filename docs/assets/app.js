@@ -11,11 +11,12 @@ const SOURCES = {
   cloit: { name: "CLOIT:ON", color: "var(--c-cloit)", url: "https://webinar.cloit.com" },
   chontv: { name: "채널온TV", color: "var(--c-chontv)", url: "https://chontv.com" },
   zdnet: { name: "ZDNet", color: "var(--c-zdnet)", url: "https://itsight.zdnet.co.kr/" },
+  cadgraphics: { name: "캐드앤그래픽스", color: "var(--c-cadgraphics)", url: "https://www.cadgraphics.co.kr/index.php?pages=tv&sub=tv01" },
 };
 const SRC_HEX = {
   allshowtv: "#e8590c", sharedit: "#2f9e44", ddtube: "#1971c2", e4ds: "#9c36b5",
   talkit: "#e8478b", dubiz: "#0c8599", cloit: "#f08c00", chontv: "#6741d9",
-  zdnet: "#c92a2a",
+  zdnet: "#c92a2a", cadgraphics: "#5f7a1f",
 };
 const PRIZES = {
   survey: { name: "설문", color: "var(--p-survey)", hex: "#1971c2" },
@@ -312,7 +313,7 @@ function hbars(rows) {
 
 // stacking order of the per-site monthly columns (bottom → top): the order whose
 // neighbouring site colors stay most distinct under color-vision deficiency
-const STACK_ORDER = ["ddtube", "sharedit", "e4ds", "zdnet", "chontv", "allshowtv", "dubiz", "cloit", "talkit"];
+const STACK_ORDER = ["ddtube", "sharedit", "e4ds", "zdnet", "chontv", "allshowtv", "dubiz", "cloit", "talkit", "cadgraphics"];
 
 // dark or white ink, whichever reads better on a segment's fill color
 function inkOn(hex) {

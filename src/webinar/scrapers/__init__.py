@@ -18,6 +18,7 @@ SCRAPER_MODULES = {
     "cloit": "cloit",
     "chontv": "chontv",
     "zdnet": "zdnet",
+    "cadgraphics": "cadgraphics",
 }
 
 

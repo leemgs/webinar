@@ -8,14 +8,14 @@
 
 ## 🧩 한눈에 보기
 
-9개 웨비나 사이트에서 일정을 **수집**하고, 하나의 데이터(`data/webinars.json`)로 **정리**한 뒤,
+10개 웨비나 사이트에서 일정을 **수집**하고, 하나의 데이터(`data/webinars.json`)로 **정리**한 뒤,
 **등록·캘린더·홈페이지** 세 갈래로 **활용**하는 단일 파이프라인입니다. 매일 GitHub Actions가 돌립니다.
 
 ```mermaid
 flowchart LR
-    subgraph SRC["🌐 웨비나 사이트 (8)"]
+    subgraph SRC["🌐 웨비나 사이트 (10)"]
         S1["올쇼TV · DD튜브<br/>토크아이티 · 쉐어드IT"]
-        S2["두비즈 · e4ds<br/>CLOIT:ON · 채널온TV · ZDNet"]
+        S2["두비즈 · e4ds<br/>CLOIT:ON · 채널온TV · ZDNet<br/>캐드앤그래픽스"]
     end
 
     subgraph PIPE["🐍 pipeline.py · Playwright"]
@@ -54,7 +54,7 @@ flowchart LR
 
 | 단계 | 모듈 | 한 줄 설명 |
 |---|---|---|
-| 📡 **수집** | [`scrapers/`](src/webinar/scrapers) | 9개 사이트에서 제목·일시·링크·썸네일 파싱 (봇 차단/JS는 Playwright로) |
+| 📡 **수집** | [`scrapers/`](src/webinar/scrapers) | 10개 사이트에서 제목·일시·링크·썸네일 파싱 (봇 차단/JS는 Playwright로) |
 | 🎁 **경품 추출** | [`prizes.py`](src/webinar/prizes.py) | 설문/질문/상담/참석 경품 키워드 추출 + 수동 오버라이드 병합 |
 | 🗃️ **정리** | [`storage.py`](src/webinar/storage.py) | 기존 데이터와 병합(등록 상태·경품 보존), 60일 지난 항목 정리 |
 | 📝 **등록** | [`registrar.py`](src/webinar/registrar.py) | (활성 사이트) 로그인 후 사전등록, 멱등 |
@@ -77,6 +77,7 @@ flowchart LR
 | `cloit` | CLOIT:ON | https://webinar.cloit.com | ⚙️ SPA, 현재 세션 없음 |
 | `chontv` | 채널온TV | https://chontv.com | 🟡 코드 작성 완료, 라이브 미검증(개발망 프록시 차단) |
 | `zdnet` | ZDNet IT'Sight | https://itsight.zdnet.co.kr | ✅ 홈(슬라이더·카드)과 전체 목록(`/list/N`)에서 일정을 모두 찾고, 각 행사 페이지에서 일시·제목(부제 포함)·경품을 읽음. 온디맨드 녹화 제외, 못 읽은 항목은 로그에 경고 |
+| `cadgraphics` | 캐드앤그래픽스 (CNG TV) | https://www.cadgraphics.co.kr/index.php?pages=tv&sub=tv01 | ✅ 방송리스트(서버 렌더링, 행사일 최신순 16개/페이지)를 `&no=16`… 로 보존 기간 이전 페이지까지 따라가며 제목·발표자·일시를 읽고, 상세 페이지에서 소개·경품 배너를 보강. 못 읽은 카드는 경고 로그로 남김 |
 
 > ✅ 4개 사이트는 실제 사이트에서 정상 수집을 확인했습니다.
 > 🟡 두비즈(`/onoffmix/` → `/Event/NNN`)와 채널온TV(`/{채널}/{id}`)는 관찰된 구조로
@@ -103,7 +104,7 @@ sequenceDiagram
     participant PG as 🌐 docs/ (Pages)
 
     CR->>PP: 매일 08:00 KST 실행
-    PP->>ST: 9개 사이트 스크래핑
+    PP->>ST: 10개 사이트 스크래핑
     ST-->>PP: 웨비나 목록(제목·일시·링크)
     PP->>PP: 경품 추출 + 기존 데이터 병합·정리
     PP->>DB: webinars.json 저장
@@ -115,7 +116,7 @@ sequenceDiagram
     Note over PG: GitHub Pages가 홈페이지 자동 갱신
 ```
 
-1. **수집** — `pipeline.py`가 9개 사이트를 스크래핑하고 경품을 추출합니다.
+1. **수집** — `pipeline.py`가 10개 사이트를 스크래핑하고 경품을 추출합니다.
 2. **정리** — 기존 `data/webinars.json`과 병합(등록 상태·수동 경품 보존), 60일 지난 항목 정리.
 3. **등록** — 계정이 있고 `register.enabled: true`인 사이트에 로그인 후 사전등록(멱등).
 4. **캘린더** — GitHub Actions는 수집한 전체 웨비나를 지정한 구글 계정(들)의 캘린더에 upsert하고 `webinars.ics` 백업 피드를 생성합니다. 로컬 명령은 기본적으로 등록 완료 일정만 대상으로 하며 `--all`로 전체 일정을 동기화합니다.
@@ -534,7 +535,7 @@ src/webinar/
   config.py        설정·시크릿 로드
   storage.py       data/webinars.json 읽기/쓰기/병합
   browser.py       Playwright 브라우저 헬퍼
-  scrapers/        사이트별 스크래퍼(base + 9개)
+  scrapers/        사이트별 스크래퍼(base + 10개)
   prizes.py        경품 추출/병합
   registrar.py     로그인 + 사전등록
   calendar_sync.py 구글 캘린더 동기화

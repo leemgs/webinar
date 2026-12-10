@@ -193,3 +193,19 @@ zdnet:
     enabled: false
     button_selector: "a:has-text('등록하기')"
     confirm_selector: "button:has-text('확인')"
+
+cadgraphics:
+  name: "캐드앤그래픽스"
+  base_url: "https://www.cadgraphics.co.kr"
+  # CNG TV 방송리스트: 서버 렌더링, 행사일 기준 최신순 16개/페이지. 스크래퍼가
+  # `&no=16`, `&no=32` ... 로 보존 기간(60일) 이전 페이지가 나올 때까지 따라가고,
+  # 각 방송의 상세 페이지(newsview.php?...&num=N)에서 소개·경품 이미지를 읽는다.
+  listing_url: "https://www.cadgraphics.co.kr/index.php?pages=tv&sub=tv01"
+  requires_js: false
+  requires_login: false
+  scraper: cadgraphics
+  wait_selector: "body"
+  register:
+    enabled: false
+    button_selector: "button:has-text('사전등록')"
+    confirm_selector: "button:has-text('확인')"
