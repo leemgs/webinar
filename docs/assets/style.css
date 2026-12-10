@@ -305,7 +305,7 @@ a:hover { text-decoration: underline; }
 
 /* horizontal bar chart (site / category) */
 .hbars { display: flex; flex-direction: column; gap: 9px; }
-.hbar-row { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 10px; }
+.hbar-row { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: 10px; }
 .hbar-name { font-size: 0.82rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; }
 .hbar-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; }
 .hbar-track { background: color-mix(in srgb, var(--text-muted) 16%, transparent); border-radius: 999px; height: 16px; overflow: hidden; }
@@ -397,7 +397,7 @@ a:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .dash-kpis { grid-template-columns: repeat(2, 1fr); }
   .dash-grid { grid-template-columns: 1fr; }
-  .hbar-row { grid-template-columns: 80px 1fr auto; }
+  .hbar-row { grid-template-columns: 112px 1fr auto; }
   [data-period=tech] .hbar-row { grid-template-columns: 124px 1fr auto; }
 }
 
