@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T09:51:30.473047+09:00",
+  "generated_at": "2026-12-11T10:53:02.713636+09:00",
   "count": 136,
   "webinars": [
     {
@@ -2404,7 +2404,7 @@
       "description": "발표자: 성진호 수석, 이원기 수석(오토데스크 코리아)\n– Agentic AI가 바꾸는 엔지니어링과 제조 AI가 질문에 답하는 것을 넘어 실제 설계와 제조 업무를 지원하는 시대로 발전하고 있습니다. 이번 웨비나에서는 설계, 해석, 제조 및 데이터 관리가 하나의 환경에서 연결되는 Autodesk Fusion의 플랫폼 가치와 Autodesk Assistant 및 MCP를 활용한 다양한 Agentic AI 사례를 소개합니다. 3D 모델링, 조립품 설계, 도면 자동화, 역설계, 유한요소해석(FEM)부터 CAM 및 제조 자동화까지 AI가 엔지니어링 업무에 어떻게 활용될 수 있는지 살펴봅니다. 또한 기업이 축적해 온 설계·제조 데이터와 전문가의 노하우를 AI에 활용하는 방법을 소개하고, AI 시대에 변화하는 엔지니어의 업무 방식과 역할에 대해 이야기합니다.",
       "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/THLO1222537226.jpg",
       "tags": [],
-      "registered": false,
+      "registered": true,
       "prizes": [],
       "prize_images": [
         "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/12/10/202612413414vLj9ZhV1Yn_editor_image.jpg"
