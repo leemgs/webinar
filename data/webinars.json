@@ -1,25 +1,7 @@
 {
-  "generated_at": "2026-12-11T13:24:23.477814+09:00",
-  "count": 137,
+  "generated_at": "2026-12-11T21:10:20.570350+09:00",
+  "count": 136,
   "webinars": [
-    {
-      "source": "cadgraphics",
-      "title": "산업디자인의 새로운 가능성, AI 기반 제너레이티브 디자인 실무 활용",
-      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=656",
-      "start_kst": "2026-10-12T15:00:00+09:00",
-      "end_kst": "2026-10-12T16:00:00+09:00",
-      "host": "젠디자인플랜",
-      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=656",
-      "description": "발표자: 나한범 실장(젠디자인플랜)\n산업디자인 분야에서 인공지능(AI)과 알고리즘을 활용한 제너레이티브 디자인은 단순한 엔지니어링 최적화를 넘어 디자이너가 상상하지 못한 창의적이고 독창적인 조형 발상을 가능하게 한다. 이번 방송에서는 최신 AI 기술 도입과 함께 퓨전 360(Fusion 360) 등 소프트웨어를 활용하여 실제 실무 프로젝트에 적용하는 구체적인 워크플로우와 활용 방법에 대해 실무자들에게 실질적인 도움이 될 수 있도록 다룰 예정이다. 발표자 및 사회자 안내 나한범 실장 젠디자인플랜 발표자 (현) 젠디자인플랜 디자인실 실장 제품디자인 기술사 AI 리터러시 및 AI+X 역량 향상 이러닝 과정 개발/강의 (STEP 플랫폼) AU(Autodesk University) Speaker 중소기업기술정보진흥원(TIPA) 자문위원 / 스마트제조,",
-      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/CLEQ0917114172.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/10/07/202610493420eDbNuNNF_editor_image.jpg"
-      ],
-      "id": "cadgraphics-13f05fc5b85b"
-    },
     {
       "source": "e4ds",
       "title": "차세대 AI 데이터센터를 위한 CDU 센싱·제어 솔루션과 액체 냉각 기술",
@@ -364,7 +346,7 @@
       "host": "",
       "register_url": "https://itsight.zdnet.co.kr/webinar/WEnYOUTECH2610",
       "description": "좋은 질문 실시간 댓글을 통해 질문을 남겨 주신 분들 중 추첨을 통해 모바일 주유권(5만원) 증정 · 설문 조사 사전 등록 및 설문 조사에 참여해주신 분들 중 추첨을 통해 스타벅스 아메리카노 증정",
-      "thumbnail": "https://itsight.zdnet.co.kr/_172/img/172.jpg",
+      "thumbnail": "https://itsight.zdnet.co.kr/_172/img/600x315.jpg",
       "tags": [],
       "registered": false,
       "prizes": [
@@ -2010,9 +1992,7 @@
       "tags": [],
       "registered": false,
       "prizes": [],
-      "prize_images": [
-        "https://files.dubiz.co.kr/userfiles/images/file1787910602153.png"
-      ],
+      "prize_images": [],
       "id": "dubiz-54c1c80c8cf8"
     },
     {
@@ -2412,22 +2392,22 @@
       "id": "e4ds-f2bb72d694ce"
     },
     {
-      "source": "cadgraphics",
+      "source": "talkit",
       "title": "AI와 함께 진화하는 설계·제조 플랫폼, Autodesk Fusion",
-      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=660",
+      "url": "https://talkit.tv/main/events/3759",
       "start_kst": "2027-01-14T14:00:00+09:00",
       "end_kst": "2027-01-14T15:00:00+09:00",
       "host": "오토데스크 코리아",
-      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=660",
+      "register_url": "https://talkit.tv/main/events/3759",
       "description": "발표자: 성진호 수석, 이원기 수석(오토데스크 코리아)\n– Agentic AI가 바꾸는 엔지니어링과 제조 AI가 질문에 답하는 것을 넘어 실제 설계와 제조 업무를 지원하는 시대로 발전하고 있습니다. 이번 웨비나에서는 설계, 해석, 제조 및 데이터 관리가 하나의 환경에서 연결되는 Autodesk Fusion의 플랫폼 가치와 Autodesk Assistant 및 MCP를 활용한 다양한 Agentic AI 사례를 소개합니다. 3D 모델링, 조립품 설계, 도면 자동화, 역설계, 유한요소해석(FEM)부터 CAM 및 제조 자동화까지 AI가 엔지니어링 업무에 어떻게 활용될 수 있는지 살펴봅니다. 또한 기업이 축적해 온 설계·제조 데이터와 전문가의 노하우를 AI에 활용하는 방법을 소개하고, AI 시대에 변화하는 엔지니어의 업무 방식과 역할에 대해 이야기합니다.",
       "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/THLO1222537226.jpg",
       "tags": [],
       "registered": true,
       "prizes": [],
       "prize_images": [
-        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/12/10/202612413414vLj9ZhV1Yn_editor_image.jpg"
+        "https://talkit.tv/userfiles/images/file1796917508829.jpg"
       ],
-      "id": "cadgraphics-8a545644d68b"
+      "id": "talkit-36ba05e87fe6"
     },
     {
       "source": "e4ds",
