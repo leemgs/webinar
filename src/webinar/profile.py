@@ -17,7 +17,7 @@ import yaml
 from .config import PROFILE_YAML
 
 FIELDS = ("name", "email", "phone", "company", "department", "title",
-          "zip", "address", "address2", "memo")
+          "zip", "address", "address2", "memo", "industry", "company_size")
 
 
 @dataclass(frozen=True)
@@ -32,6 +32,8 @@ class Profile:
     address: str = ""
     address2: str = ""
     memo: str = ""
+    industry: str = ""      # a drop-down value as the site spells it (e.g. "제조업")
+    company_size: str = ""  # e.g. "5,000명 이상"
 
     def __repr__(self) -> str:  # never print the values (logs are public)
         filled = [f.name for f in fields(self) if getattr(self, f.name)]

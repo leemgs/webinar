@@ -84,10 +84,28 @@ ddtube:
     user_selector: "input[name='email'], input[name='id']"
     pass_selector: "input[type='password']"
     submit_selector: "button[type='submit']"
+  # 사전등록: 행사 페이지의 "웨비나 등록하기"를 누르면 열리는 로그인 없는 양식(캡차 없음).
+  # 입력칸 name 이 매번 무작위라 placeholder 로 찾는다. 산업군·회사규모는 react-select.
   register:
-    enabled: false
-    button_selector: ".btn_apply, a:has-text('사전등록'), button:has-text('신청')"
-    confirm_selector: "button:has-text('확인'), button:has-text('완료')"
+    enabled: false            # 시험: `python -m webinar.registrar --site ddtube --enable --dry-run --webinar <id>`
+    mode: form
+    open_selector: "a:has-text('웨비나 등록하기')"
+    form_selector: "form:has(input[placeholder='이메일'])"
+    fields:
+      name: "form input[placeholder='이름']"
+      email: ["form input[placeholder='이메일']", "form input[placeholder^='회사 이메일']"]
+      phone: "form input[placeholder^='휴대번호']"
+      company: "form input[placeholder^='소속']"
+      department: "form input[placeholder^='부서']"
+      title: "form input[placeholder^='직함']"
+    selects:
+      industry: {selector: "form input[id^='react-select'][id$='-input']", nth: 0}
+      company_size: {selector: "form input[id^='react-select'][id$='-input']", nth: 1}
+    required: [name, email, phone, company, department, title, industry, company_size]
+    consents:                 # 필수인 개인정보 제공 동의 1개만
+      - "form input[type=checkbox]"
+    submit_selector: "form button[type=submit]"
+    already_words: ["이미 등록", "중복"]
 
 e4ds:
   name: "e4ds"

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import re
 import sys
 
 from . import storage
@@ -73,7 +74,8 @@ def register_one(page, site_cfg: dict, webinar: Webinar, dry_run: bool, timeout:
 # `register.mode: form` in sites.yaml (no site login). Keys:
 #   open_selector   button on the webinar page that opens the form (optional)
 #   form_selector   the form itself
-#   fields          {profile field: input selector}
+#   fields          {profile field: input selector (or a list of them, for a detail asked twice)}
+#   selects         {profile field: {selector, nth}} react-select drop-downs, picked by the option text
 #   required        profile fields the site insists on (empty ones -> nothing is sent)
 #   choose          radios/checkboxes to click that are NOT consents (e.g. "no newsletter")
 #   consents        required consent checkboxes — only these are ticked, never marketing ones
@@ -89,13 +91,29 @@ def tick(page, selector: str) -> bool:
     return box.is_checked()
 
 
+def choose_option(page, selector: str, value: str, nth: int = 0) -> None:
+    """Pick `value` in a react-select style drop-down whose text input matches `selector`."""
+    box = page.locator(selector).nth(nth)
+    box.focus(timeout=5000)
+    page.keyboard.press("ArrowDown")  # opens the menu
+    options = page.locator("[role=option], [id*='-option-']").filter(has_text=re.compile(rf"^\s*{re.escape(value)}\s*$"))
+    options.first.click(timeout=5000)
+
+
 def fill_form(page, rc: dict, profile: Profile) -> list[str]:
     """Fill the open form; returns the profile fields that were typed in (names only)."""
     typed = []
-    for name, selector in (rc.get("fields") or {}).items():
+    for name, selectors in (rc.get("fields") or {}).items():
+        value = getattr(profile, name, "")
+        if not value:
+            continue
+        for selector in ([selectors] if isinstance(selectors, str) else selectors):
+            page.locator(selector).first.fill(value, timeout=5000)  # a detail may be asked for twice
+        typed.append(name)
+    for name, cfg in (rc.get("selects") or {}).items():
         value = getattr(profile, name, "")
         if value:
-            page.locator(selector).first.fill(value, timeout=5000)
+            choose_option(page, cfg["selector"], value, cfg.get("nth", 0))
             typed.append(name)
     for selector in rc.get("choose") or []:
         tick(page, selector)

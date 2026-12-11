@@ -56,6 +56,13 @@ def test_example_and_ignore_rules_keep_the_real_file_out_of_git():
     assert "example.com" in example and "010-0000-0000" in example
 
 
+def test_new_fields_are_known_to_the_profile(monkeypatch):
+    monkeypatch.setenv("REGISTRANT_PROFILE_YAML", YAML + 'industry: "제조업"\ncompany_size: "5,000명 이상"\n')
+    p = load_profile()
+    assert p.industry == "제조업" and p.company_size == "5,000명 이상"
+    assert "제조업" not in repr(p)
+
+
 # --- the form flow, against a local page standing in for a site -------------------
 FORM_PAGE = """<html><body>
 <button id="open" onclick="document.getElementById('modal').style.display='block'">사전등록</button>
@@ -146,3 +153,46 @@ def test_site_alert_saying_already_registered_counts_as_registered(page):
 def test_a_failure_alert_is_not_reported_as_registered(page):
     rc = dict(RC, consents=[])  # nothing ticked -> the site alerts "필수"
     assert registrar.register_form(page, {"register": rc}, WEBINAR, FULL, dry_run=False) is False
+
+
+# --- react-select style drop-downs and a detail asked twice -------------------------
+SELECT_PAGE = """<html><body>
+<form name="f">
+  <input name="em1" type="email"><input name="em2" type="text">
+  <input id="react-select-7-input" type="text" onkeydown="openMenu(event,'a')"><div id="menu-a"></div>
+  <input id="react-select-8-input" type="text" onkeydown="openMenu(event,'b')"><div id="menu-b"></div>
+  <input type="hidden" id="out-a"><input type="hidden" id="out-b">
+</form>
+<script>
+const OPTS = {a:['교육','제조업체','제조업'], b:['1~49명','5,000명 이상']};
+function openMenu(e,k){
+  if(e.key!=='ArrowDown') return;
+  document.getElementById('menu-'+k).innerHTML = OPTS[k].map((t,i)=>'<div id="react-select-x-option-'+k+i+'" onclick="pick(\\''+k+'\\',this.innerText)">'+t+'</div>').join('');
+}
+function pick(k,t){ document.getElementById('out-'+k).value=t; document.getElementById('menu-'+k).innerHTML=''; }
+</script></body></html>"""
+
+
+def test_dropdowns_are_picked_by_exact_option_text_and_a_detail_can_fill_two_inputs(tmp_path):
+    pytest.importorskip("playwright")
+    from webinar.browser import Browser
+    html = tmp_path / "select.html"
+    html.write_text(SELECT_PAGE, encoding="utf-8")
+    rc = {"fields": {"email": ["[name=em1]", "[name=em2]"]},
+          "selects": {"industry": {"selector": "input[id^='react-select'][id$='-input']", "nth": 0},
+                      "company_size": {"selector": "input[id^='react-select'][id$='-input']", "nth": 1}}}
+    prof = Profile(email="hong@example.com", industry="제조업", company_size="5,000명 이상")
+    try:
+        b = Browser().__enter__()
+    except Exception as e:  # pragma: no cover
+        pytest.skip(f"no browser: {e}")
+    try:
+        with b.page() as page:
+            page.goto(html.as_uri())
+            typed = registrar.fill_form(page, rc, prof)
+            assert typed == ["email", "industry", "company_size"]
+            assert page.input_value("[name=em1]") == page.input_value("[name=em2]") == "hong@example.com"
+            # "제조업" must not select the longer "제조업체"
+            assert page.input_value("#out-a") == "제조업" and page.input_value("#out-b") == "5,000명 이상"
+    finally:
+        b.__exit__(None, None, None)
