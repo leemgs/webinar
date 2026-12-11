@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T10:53:02.713636+09:00",
-  "count": 136,
+  "generated_at": "2026-12-11T13:24:23.477814+09:00",
+  "count": 137,
   "webinars": [
     {
       "source": "cadgraphics",
@@ -2358,6 +2358,24 @@
         "https://talkit.tv/userfiles/images/file1795617928930.jpg"
       ],
       "id": "talkit-ed8b8d5f3674"
+    },
+    {
+      "source": "talkit",
+      "title": "우리 회사 데이터, AI에 쓰려면 어디까지 손봐야 할까? [큐빅]",
+      "url": "https://talkit.tv/main/events/3760",
+      "start_kst": "2026-12-29T14:00:00+09:00",
+      "end_kst": "2026-12-29T15:00:00+09:00",
+      "host": "",
+      "register_url": "https://talkit.tv/main/events/3760",
+      "description": "",
+      "thumbnail": "",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://talkit.tv/userfiles/images/file179690055575.jpg"
+      ],
+      "id": "talkit-2b249d97e22b"
     },
     {
       "source": "talkit",
