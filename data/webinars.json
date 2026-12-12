@@ -1,41 +1,7 @@
 {
-  "generated_at": "2026-12-12T13:11:00.966953+09:00",
-  "count": 135,
+  "generated_at": "2026-12-12T21:27:07.502262+09:00",
+  "count": 133,
   "webinars": [
-    {
-      "source": "dubiz",
-      "title": "반도체 장비 분야의 새로운 패러다임 : MATLAB, Generative AI 그리고 AI Agent",
-      "url": "https://dubiz.co.kr/Event/530",
-      "start_kst": "2026-10-13T14:00:00+09:00",
-      "end_kst": "2026-10-13T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://dubiz.co.kr/Event/530",
-      "description": "",
-      "thumbnail": "https://files.dubiz.co.kr/userfiles/images/file1789990692352.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "dubiz-9f423f8228d7"
-    },
-    {
-      "source": "talkit",
-      "title": "AI 시대, 제조업 글로벌 판매 채널 관리 어떻게 해야 할까? [현대오토에버, 세일즈포스]",
-      "url": "https://talkit.tv/main/events/3726",
-      "start_kst": "2026-10-13T14:00:00+09:00",
-      "end_kst": "2026-10-13T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://talkit.tv/main/events/3726",
-      "description": "",
-      "thumbnail": "",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://talkit.tv/userfiles/images/file1788448370563.jpg"
-      ],
-      "id": "talkit-9ac439d2f934"
-    },
     {
       "source": "talkit",
       "title": "AI Security의 최전선: AI 공격부터 Agentic Identity까지! Ignite on Tour Seoul Live Streaming [팔로알토 네트웍스]",
@@ -1938,7 +1904,7 @@
       "host": "",
       "register_url": "https://chontv.com/event/1301",
       "description": "",
-      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_673ca4e1ced8141b3c169ff44e248fa2.png?u=1794442366",
+      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_a5c683436d659eeb159fb54cadb277ad.jpg?u=1797050731",
       "tags": [],
       "registered": false,
       "prizes": [],
