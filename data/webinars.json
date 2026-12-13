@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:08:51.160535+09:00",
+  "generated_at": "2026-12-13T21:54:21.899067+09:00",
   "count": 131,
   "webinars": [
     {
@@ -2008,7 +2008,7 @@
       "description": "",
       "thumbnail": "",
       "tags": [],
-      "registered": false,
+      "registered": true,
       "prizes": [],
       "prize_images": [
         "https://www.ddtube.co.kr/wp-content/uploads/2026/11/mantech_참여방법.png"
@@ -2078,7 +2078,7 @@
       "description": "",
       "thumbnail": "https://www.ddtube.co.kr/wp-content/uploads/2026/11/2560-1440-1024x576.jpg",
       "tags": [],
-      "registered": false,
+      "registered": true,
       "prizes": [],
       "prize_images": [
         "https://www.ddtube.co.kr/wp-content/uploads/2026/11/synology_edm_1300_event.jpg"

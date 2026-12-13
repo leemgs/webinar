@@ -105,6 +105,7 @@ ddtube:
     consents:                 # 필수인 개인정보 제공 동의 1개만
       - "form input[type=checkbox]"
     submit_selector: "form button[type=submit]"
+    submit_form: true         # 버튼 클릭은 무시되고 양식 제출(requestSubmit)만 admin-ajax 로 전송된다
     already_words: ["이미 등록", "중복"]
 
 e4ds:

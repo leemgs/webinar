@@ -10,6 +10,7 @@ import argparse
 import logging
 import re
 import sys
+from dataclasses import fields
 
 from . import storage
 from .browser import Browser
@@ -79,7 +80,7 @@ def register_one(page, site_cfg: dict, webinar: Webinar, dry_run: bool, timeout:
 #   required        profile fields the site insists on (empty ones -> nothing is sent)
 #   choose          radios/checkboxes to click that are NOT consents (e.g. "no newsletter")
 #   consents        required consent checkboxes — only these are ticked, never marketing ones
-#   submit_selector button that submits; failure_words: alert texts that mean it did not go through;
+#   submit_selector button that submits (submit_form: true submits the form itself when the button click is swallowed); failure_words: alert texts that mean it did not go through;
 #   already_words: alert texts meaning "this person is already registered" (counted as registered)
 FAILURE_WORDS = ("필수", "오류", "실패", "유효한", "입력", "error")
 
@@ -139,6 +140,20 @@ def register_form(page, site_cfg: dict, webinar: Webinar, profile: Profile, dry_
         dialog.accept()
 
     page.on("dialog", on_dialog)
+    replies: list[str] = []
+
+    def on_response(resp):  # the site's answer to the submit (status + a short body)
+        if resp.request.method == "POST":
+            try:
+                body = " ".join(resp.text().split())[:160]
+            except Exception:
+                body = ""
+            for value in (getattr(profile, f.name) for f in fields(profile)):
+                if value:  # logs are public: never echo the registrant's details back
+                    body = body.replace(value, "***")
+            replies.append(f"{resp.status} {body}")
+
+    page.on("response", on_response)
     try:
         page.goto(target, wait_until="domcontentloaded", timeout=timeout)
         opener = rc.get("open_selector")
@@ -153,12 +168,16 @@ def register_form(page, site_cfg: dict, webinar: Webinar, profile: Profile, dry_
             log.info("[dry-run] [%s] form filled (%s), consents ticked — not submitting: %s",
                      webinar.source, ", ".join(typed), webinar.title)
             return False
-        page.click(rc["submit_selector"], timeout=timeout)
+        if rc.get("submit_form"):  # sites whose button click is swallowed: submit the form itself
+            page.locator(rc["form_selector"]).first.evaluate("f => f.requestSubmit()")
+        else:
+            page.click(rc["submit_selector"], timeout=timeout)
         try:
             page.wait_for_selector(rc["form_selector"], state="hidden", timeout=timeout)
         except Exception:
             pass
         page.wait_for_timeout(1500)
+        messages.extend(replies)  # a site that answers by XHR only, without alert()
         shown = " / ".join(messages)
         closed = not page.is_visible(rc["form_selector"])
         if any(w in m for m in messages for w in rc.get("already_words", ())):
@@ -176,6 +195,7 @@ def register_form(page, site_cfg: dict, webinar: Webinar, profile: Profile, dry_
         return False
     finally:
         page.remove_listener("dialog", on_dialog)
+        page.remove_listener("response", on_response)
 
 
 def run(site_keys: list[str] | None = None, dry_run: bool = False,

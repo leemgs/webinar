@@ -196,3 +196,31 @@ def test_dropdowns_are_picked_by_exact_option_text_and_a_detail_can_fill_two_inp
             assert page.input_value("#out-a") == "제조업" and page.input_value("#out-b") == "5,000명 이상"
     finally:
         b.__exit__(None, None, None)
+
+
+SWALLOW_PAGE = """<html><body><form name="g" onsubmit="event.preventDefault(); window.__sent=this.n.value; this.style.display='none';">
+  <input name="n"><button type="submit" onclick="event.preventDefault()">등록하기</button></form></body></html>"""
+
+
+def test_submit_form_reaches_the_site_when_the_button_click_is_swallowed(tmp_path):
+    pytest.importorskip("playwright")
+    from webinar.browser import Browser
+    html = tmp_path / "swallow.html"
+    html.write_text(SWALLOW_PAGE, encoding="utf-8")
+    w = Webinar(source="x", title="t", url=html.as_uri(), start_kst="2099-01-01T10:00:00+09:00")
+    base = {"form_selector": "form[name=g]", "fields": {"name": "[name=n]"}, "required": ["name"],
+            "submit_selector": "form[name=g] button"}
+    try:
+        b = Browser().__enter__()
+    except Exception as e:  # pragma: no cover
+        pytest.skip(f"no browser: {e}")
+    try:
+        with b.page() as page:  # a plain click sends nothing, so it is not reported as registered
+            assert registrar.register_form(page, {"register": base}, w, Profile(name="홍"), dry_run=False) is False
+            assert page.evaluate("window.__sent") is None
+        with b.page() as page:
+            rc = dict(base, submit_form=True)
+            assert registrar.register_form(page, {"register": rc}, w, Profile(name="홍"), dry_run=False) is True
+            assert page.evaluate("window.__sent") == "홍"
+    finally:
+        b.__exit__(None, None, None)
