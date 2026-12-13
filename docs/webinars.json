@@ -1,41 +1,7 @@
 {
-  "generated_at": "2026-12-13T11:47:43.574107+09:00",
-  "count": 133,
+  "generated_at": "2026-12-13T19:08:51.160535+09:00",
+  "count": 131,
   "webinars": [
-    {
-      "source": "talkit",
-      "title": "AI Security의 최전선: AI 공격부터 Agentic Identity까지! Ignite on Tour Seoul Live Streaming [팔로알토 네트웍스]",
-      "url": "https://talkit.tv/main/events/3734",
-      "start_kst": "2026-10-14T12:20:00+09:00",
-      "end_kst": "2026-10-14T13:20:00+09:00",
-      "host": "",
-      "register_url": "https://talkit.tv/main/events/3734",
-      "description": "",
-      "thumbnail": "",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://talkit.tv/userfiles/images/file1790975129142.jpg"
-      ],
-      "id": "talkit-63269cffb31f"
-    },
-    {
-      "source": "dubiz",
-      "title": "HMI/SCADA 통합 운영, 어디서부터 시작해야 할까? - AVEVA Operations Control 2026으로 알아보는 스마트팩토리 전환 전략",
-      "url": "https://dubiz.co.kr/Event/540",
-      "start_kst": "2026-10-14T14:00:00+09:00",
-      "end_kst": "2026-10-14T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://dubiz.co.kr/Event/540",
-      "description": "",
-      "thumbnail": "https://files.dubiz.co.kr/userfiles/images/file1789487087819.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "dubiz-214e5c2a81e9"
-    },
     {
       "source": "e4ds",
       "title": "[오프라인 실습] LTspice를 설계 검증 무기로 실전에서 바로 쓰는 법",
