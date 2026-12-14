@@ -96,8 +96,7 @@ jobs:
         continue-on-error: true
 
       - name: Sync Google Calendar
-        # Registration is intentionally disabled for every source until each
-        # form is verified. Sync the collected schedule regardless of that flag.
+        # Sync the collected schedule whether or not a source auto-registers.
         run: python -m webinar.calendar_sync --all --strict -v
 
       # Mirror the just-scraped + registered dataset into docs (no second scrape).

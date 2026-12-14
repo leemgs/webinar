@@ -87,7 +87,7 @@ ddtube:
   # 사전등록: 행사 페이지의 "웨비나 등록하기"를 누르면 열리는 로그인 없는 양식(캡차 없음).
   # 입력칸 name 이 매번 무작위라 placeholder 로 찾는다. 산업군·회사규모는 react-select.
   register:
-    enabled: false            # 시험: `python -m webinar.registrar --site ddtube --enable --dry-run --webinar <id>`
+    enabled: true             # 정기 실행(daily)이 예정 방송을 자동 사전등록. 끄려면 false
     mode: form
     open_selector: "a:has-text('웨비나 등록하기')"
     form_selector: "form:has(input[placeholder='이메일'])"
@@ -227,7 +227,7 @@ cadgraphics:
   # 사전등록: 로그인 없이 양식(모달)을 본인 정보로 채워 제출한다(registrar의 form 모드).
   # 본인 정보는 저장소에 두지 않는다 — README "사전등록 자동 입력" 참고.
   register:
-    enabled: false            # 시험 등록은 `python -m webinar.registrar --site cadgraphics --enable --webinar <id>`
+    enabled: true             # 정기 실행(daily)이 예정 방송을 자동 사전등록. 끄려면 false
     mode: form
     open_selector: "button:has-text('사전등록')"
     form_selector: "form[name=tv_pre_form]"

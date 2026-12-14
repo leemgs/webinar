@@ -521,7 +521,7 @@ ddtube:
 ## 사전등록 자동 입력 (양식 모드)
 
 로그인 없이 **양식(모달)에 본인 정보를 채워 제출**하는 사이트는 `register.mode: form` 으로 설정합니다
-(현재 `cadgraphics`, 기본은 `enabled: false`).
+(`cadgraphics`·`ddtube` — **자동 등록 켜짐**: 정기 실행이 아직 등록하지 않은 예정 방송을 사전등록합니다. Secret `REGISTRANT_PROFILE_YAML` 이 없으면 아무것도 제출하지 않고 건너뜁니다. 수동 실행(`workflow_dispatch`)은 기본이 dry-run).
 
 **본인 정보는 저장소에 두지 않습니다.** 이 저장소는 공개이므로 이름·이메일·전화번호가 커밋되면 git 이력에 영구히 남습니다.
 `config/profile.example.yaml` 을 참고해 아래 중 한 곳에 두세요(위에서부터 우선).
