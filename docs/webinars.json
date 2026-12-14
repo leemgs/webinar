@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T14:54:55.273800+09:00",
+  "generated_at": "2026-12-14T19:49:07.254248+09:00",
   "count": 125,
   "webinars": [
     {
@@ -1702,7 +1702,7 @@
       "host": "",
       "register_url": "https://chontv.com/event/1304",
       "description": "",
-      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_d128df33d7b4c70cc8e08d0750cc3c7a.png?u=1794885152",
+      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_2389db37786cbcc6e6cac90e32c5884e.jpg?u=1797230106",
       "tags": [],
       "registered": false,
       "prizes": [],
@@ -1842,9 +1842,7 @@
       "tags": [],
       "registered": false,
       "prizes": [],
-      "prize_images": [
-        "https://files.dubiz.co.kr/userfiles/images/file1795095547554.jpg"
-      ],
+      "prize_images": [],
       "id": "dubiz-7fe310820b3d"
     },
     {
