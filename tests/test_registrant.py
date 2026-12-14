@@ -47,11 +47,20 @@ def test_values_never_appear_in_repr_or_str():
     assert p.missing(["name", "zip", "address"]) == ["zip", "address"]
 
 
-def test_example_and_ignore_rules_keep_the_real_file_out_of_git():
+def test_committed_profile_has_every_field_the_enabled_form_sites_require():
+    """config/profile.yaml is committed on purpose, so a daily run on the runner can sign up."""
     from pathlib import Path
+
+    import yaml
+
+    from webinar.config import load_sites
     root = Path(__file__).resolve().parents[1]
-    ignore = (root / ".gitignore").read_text(encoding="utf-8")
-    assert "config/profile.yaml" in ignore
+    data = yaml.safe_load((root / "config/profile.yaml").read_text(encoding="utf-8"))
+    assert set(data) <= set(profile_mod.FIELDS)
+    for key, cfg in load_sites().items():
+        rc = cfg.get("register") or {}
+        if rc.get("mode") == "form" and rc.get("enabled"):
+            assert not [f for f in rc.get("required", []) if not data.get(f)], key
     example = (root / "config/profile.example.yaml").read_text(encoding="utf-8")
     assert "example.com" in example and "010-0000-0000" in example
 

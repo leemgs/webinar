@@ -521,31 +521,17 @@ ddtube:
 ## 사전등록 자동 입력 (양식 모드)
 
 로그인 없이 **양식(모달)에 본인 정보를 채워 제출**하는 사이트는 `register.mode: form` 으로 설정합니다
-(`cadgraphics`·`ddtube` — **자동 등록 켜짐**: 정기 실행이 아직 등록하지 않은 예정 방송을 사전등록합니다. Secret `REGISTRANT_PROFILE_YAML` 이 없으면 아무것도 제출하지 않고 건너뜁니다. 수동 실행(`workflow_dispatch`)은 기본이 dry-run).
+(`cadgraphics`·`ddtube` — **자동 등록 켜짐**: 정기 실행이 아직 등록하지 않은 예정 방송을 사전등록합니다. 본인 정보는 `config/profile.yaml` 에서 읽습니다. 수동 실행(`workflow_dispatch`)은 기본이 dry-run).
 
-**본인 정보는 저장소에 두지 않습니다.** 이 저장소는 공개이므로 이름·이메일·전화번호가 커밋되면 git 이력에 영구히 남습니다.
-`config/profile.example.yaml` 을 참고해 아래 중 한 곳에 두세요(위에서부터 우선).
+**본인 정보는 [`config/profile.yaml`](config/profile.yaml)** 에 있습니다(소유자 요청으로 공개 저장소에 커밋 — 공개되어도 되는 값만 두세요).
+정기 실행은 체크아웃된 이 파일을 그대로 읽습니다. 공개하지 않으려면 파일을 지우고 아래의 다른 위치를 쓰세요(위에서부터 우선).
 
 | 위치 | 용도 |
 |---|---|
 | 환경변수 `REGISTRANT_<필드>` (예: `REGISTRANT_PHONE`) | 필드 하나만 덮어쓰기 |
-| Secret `REGISTRANT_PROFILE_YAML` (파일 내용 통째로) | GitHub Actions(self-hosted 러너) — 권장 |
+| Secret `REGISTRANT_PROFILE_YAML` (파일 내용 통째로) | 비공개로 두고 싶을 때 |
 | 환경변수 `WEBINAR_PROFILE_FILE` 이 가리키는 파일 | 러너 머신의 고정 경로(예: `~/.config/webinar/profile.yaml`) |
-| `config/profile.yaml` (`.gitignore` 제외) | 로컬 실행. 러너의 체크아웃은 매번 정리되므로 CI에는 쓸 수 없음 |
-
-사이트별 사전등록 점검 결과 (2026-12 기준, 양식은 열어서 구조만 확인하고 제출하지 않음)
-
-| 사이트 | 방식 | 자동화 | 비고 |
-|---|---|---|---|
-| 캐드앤그래픽스 | 로그인 없는 모달 양식 | ✅ 구현·실제 등록 확인 | 경품 우송용 우편번호·주소 필수 |
-| DD튜브 | 로그인 없는 양식("웨비나 등록하기" 클릭 시 열림) | ✅ 구현·실제 등록 확인 | 버튼 클릭은 무시되므로 양식 자체를 제출(`submit_form`). 입력칸은 placeholder로 찾음(name 무작위), `industry`·`company_size` 드롭다운 값 필요(예: 제조업·5,000명 이상), 캡차 없음 |
-| 올쇼TV | 로그인 없는 양식 | ⛔ 불가 | **휴대전화 SMS 인증** 필수(+ 직무·직책·업종·매출규모·회사규모·회사연락처·주소 선택값) |
-| 두비즈 | 회원 로그인 후 등록(`/Event/Registration/`) | ⚙️ 계정 필요 | 이메일·네이버·구글 로그인 |
-| e4ds | 회원 로그인 후 등록 | ⚙️ 계정 필요 | `SITE_E4DS_USER/PASS` |
-| 채널온TV | "사전 등록" 버튼(로그인 필요로 보임) | ⚙️ 계정 필요·미검증 | 현재 페이지 구성상 버튼이 숨김 상태 |
-| 토크아이티 | 이벤트 페이지 로드 오류(JS 청크 실패)로 미확인 | ❔ | 재확인 필요 |
-| ZDNet | 행사 시작 후 `live_end()` — 예정 방송 없어 미확인 | ❔ | 예정 방송이 생기면 확인 |
-| 쉐어드IT·CLOIT:ON | 예정 방송 없음 | ❔ | |
+| `config/profile.yaml` | 기본값(커밋됨) |
 
 동작 원칙
 - 사이트가 요구하는 **필수 동의만** 체크하고(`register.consents`), 뉴스레터 등 선택 항목은 수신하지 않음으로 둡니다.

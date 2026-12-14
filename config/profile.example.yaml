@@ -1,14 +1,9 @@
 # ---------------------------------------------------------------------------
-# 사전등록 양식에 입력할 본인 정보 예시.  ➜  config/profile.yaml 로 복사해서 채우세요.
+# 사전등록 양식에 입력할 본인 정보의 형식 예시. 실제 값은 config/profile.yaml 에 있습니다
+# (소유자 요청으로 커밋됨 — 이 저장소는 공개이므로 공개되어도 되는 값만 두세요).
 #
-#   cp config/profile.example.yaml config/profile.yaml
-#
-# ⚠️ config/profile.yaml 은 .gitignore 로 제외되어 커밋되지 않습니다.
-#    (이 저장소는 공개이므로 이름·이메일·전화번호를 커밋되는 파일에 절대 넣지 마세요.)
-#
-# GitHub Actions(self-hosted 러너)에서는 체크아웃이 작업 폴더를 매번 정리하므로
-# 이 파일 대신 아래 중 하나를 쓰세요.
-#   1) Secret `REGISTRANT_PROFILE_YAML` 에 이 파일의 내용을 통째로 붙여넣기
+# 공개하고 싶지 않다면 config/profile.yaml 을 지우고 아래 중 하나를 쓰세요.
+#   1) Secret `REGISTRANT_PROFILE_YAML` 에 이 형식의 내용을 통째로 붙여넣기
 #   2) 러너 머신의 고정 경로(예: ~/.config/webinar/profile.yaml)에 두고
 #      환경변수 WEBINAR_PROFILE_FILE 로 가리키기
 # 우선순위: 환경변수 REGISTRANT_<필드> > REGISTRANT_PROFILE_YAML > WEBINAR_PROFILE_FILE > 이 파일

@@ -1,9 +1,9 @@
 """The registrant's own details, used to fill webinar sign-up forms.
 
-The repository is public, so nothing here is ever committed: the details come
-from environment variables / a GitHub Secret (``REGISTRANT_PROFILE_YAML``, the
-whole YAML text) / a file outside the checkout (``WEBINAR_PROFILE_FILE``) / the
-git-ignored ``config/profile.yaml``. Values are never logged — only field names.
+The details come from environment variables / a GitHub Secret
+(``REGISTRANT_PROFILE_YAML``, the whole YAML text) / a file outside the checkout
+(``WEBINAR_PROFILE_FILE``) / ``config/profile.yaml`` (committed at the owner's
+request). Values are never logged — only field names.
 """
 from __future__ import annotations
 

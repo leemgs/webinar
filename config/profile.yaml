@@ -1,0 +1,14 @@
+# 사전등록 양식에 자동 입력하는 본인 정보 (registrar 의 form 모드가 사용).
+# 본인 요청으로 공개 저장소에 커밋한 파일입니다 — 공개되어도 무방한 정보만 둡니다.
+# 우선순위: 환경변수 REGISTRANT_<필드> > Secret REGISTRANT_PROFILE_YAML > WEBINAR_PROFILE_FILE > 이 파일
+name: "임근식"
+email: "geunsik.lim@samsung.com"
+phone: "010-3071-5450"
+company: "삼성전자"
+department: "플랫폼팀"
+title: "수석연구원"
+zip: "16547"
+address: "경기도 수원시 영통구 동탄원천로 915번길 36"
+address2: "(매탄동 주공그린빌 304동 403호)"
+industry: "제조업"
+company_size: "5,000명 이상"
