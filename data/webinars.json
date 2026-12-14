@@ -1,41 +1,7 @@
 {
-  "generated_at": "2026-12-14T11:33:42.804517+09:00",
-  "count": 127,
+  "generated_at": "2026-12-14T14:54:55.273800+09:00",
+  "count": 125,
   "webinars": [
-    {
-      "source": "dubiz",
-      "title": "일본 진출, 지금 시작해야 하는 이유 제조 AI·로봇 기업을 위한 일본 시장 공략 전략",
-      "url": "https://dubiz.co.kr/Event/533",
-      "start_kst": "2026-10-15T14:00:00+09:00",
-      "end_kst": "2026-10-15T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://dubiz.co.kr/Event/533",
-      "description": "",
-      "thumbnail": "https://files.dubiz.co.kr/userfiles/images/file1790002774289.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "dubiz-399c1ae9ab49"
-    },
-    {
-      "source": "talkit",
-      "title": "레거시 현대화부터 에이전트까지, 엔터프라이즈 개발 플랫폼 전환 전략: 대형 제조기업 사례 [아웃시스템즈]",
-      "url": "https://talkit.tv/main/events/3731",
-      "start_kst": "2026-10-15T14:00:00+09:00",
-      "end_kst": "2026-10-15T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://talkit.tv/main/events/3731",
-      "description": "",
-      "thumbnail": "",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://talkit.tv/userfiles/images/file1789573939365.jpg"
-      ],
-      "id": "talkit-c8cac959c682"
-    },
     {
       "source": "e4ds",
       "title": "[오프라인 실습] ESP32 제품 개발 및 펌웨어 바이브 코딩 오프라인 강의",
@@ -1889,7 +1855,7 @@
       "end_kst": "2026-12-14T16:00:00+09:00",
       "host": "피플그로쓰컨설팅",
       "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=659",
-      "description": "발표자: 오성호 대표(피플그로쓰컨설팅)\nAX 시대 기업과 전문가의 책 쓰기 방법과 노하우 제조 현장과 컨설팅 현장에서 쌓은 경험은 그대로 한 권의 책이 될 수 있다. AX 시대에 기업의 암묵지와 전문가가 지식을 책으로 정리하는 방법을, 직접 개발한 PG 북스튜디오 화면으로 보여 드린다. 기획서와 목차에서 시작해 자료 점검, 원고, 표지와 전자책 파일까지 한 권이 완성되는 흐름을 짚는다. 그리고 AI와 함께 도서 집필을 할 때 저자가 끝까지 붙잡아야 할 것, 곧 독자에게 전하고 싶은 저자만의 이야기를 함께 이야기한다.",
+      "description": "발표자: 오성호 대표(피플그로쓰컨설팅)\n줌라이브 방송은 인원 제한이 있습니다. 방송 1시간 전 활성화되는 참여하기 버튼 누르시면 참여 가능합니다. 메일로도 줌 링크 보내드렸습니다. 인원 초과로 줌 방송 참여가 어려울 경우 링크 에서 유튜브로 참여 가능합니다.(단, 유튜브로 들을 경우 질문 및 설문 참여 불가, 참여는 2시 40분 이후) AX 시대 기업과 전문가의 책 쓰기 방법과 노하우 제조 현장과 컨설팅 현장에서 쌓은 경험은 그대로 한 권의 책이 될 수 있다. AX 시대에 기업의 암묵지와 전문가가 지식을 책으로 정리하는 방법을, 직접 개발한 PG 북스튜디오 화면으로 보여 드린다. 기획서와 목차에서 시작해 자료 점검, 원고, 표지와 전자책 파일까지 한 권이 완성되는 흐름을 짚는다. 그리고 AI와 함께 도서 집필을 할 때 저자가 끝까지 붙잡아야 할 ",
       "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/RQLL1136054426.jpg",
       "tags": [],
       "registered": true,
