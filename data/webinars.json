@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:48:51.065953+09:00",
+  "generated_at": "2026-12-16T14:09:59.447623+09:00",
   "count": 123,
   "webinars": [
     {
@@ -1912,9 +1912,7 @@
       "tags": [],
       "registered": false,
       "prizes": [],
-      "prize_images": [
-        "https://files.dubiz.co.kr/userfiles/images/file1795535102214.jpg"
-      ],
+      "prize_images": [],
       "id": "dubiz-d9656acda28f"
     },
     {
