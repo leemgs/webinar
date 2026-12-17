@@ -116,11 +116,11 @@ e4ds:
   requires_login: true        # registration needs a session; listing + details are public
   scraper: e4ds
   wait_selector: "body"
-  login:
-    url: "https://www.e4ds.com/login.asp"
-    user_selector: "input[name='mem_id'], #mem_id"
-    pass_selector: "input[name='mem_pass'], input[type='password']"
-    submit_selector: "input[type='submit'], button[type='submit']"
+  login:                      # 확인됨(2026-12): 상세의 "등록하기"가 여는 /legacy/login, 캡차 없음
+    url: "https://www.e4ds.com/legacy/login"
+    user_selector: "#memEmail"
+    pass_selector: "#memPwd"
+    submit_selector: "form:has(#memPwd) button[type='submit']"
   register:
     enabled: false
     button_selector: "a:has-text('신청'), button:has-text('신청')"
@@ -152,11 +152,11 @@ dubiz:
   requires_login: false
   scraper: dubiz
   wait_selector: "a[href*='/Event/']"
-  login:
-    url: "https://dubiz.co.kr/member/login"
-    user_selector: "input[name='email'], input[name='id']"
-    pass_selector: "input[type='password']"
-    submit_selector: "button[type='submit'], .btn-login"
+  login:                      # 확인됨(2026-12): /Login/ 의 SignInForm, 캡차 없음
+    url: "https://dubiz.co.kr/Login/"
+    user_selector: "#SignInForm input[name='Email']"
+    pass_selector: "#SignInForm input[name='pwd']"
+    submit_selector: "#SignInForm button[type='submit']"
   register:
     enabled: false
     button_selector: "a:has-text('신청'), button:has-text('사전등록')"
