@@ -1,39 +1,7 @@
 {
-  "generated_at": "2026-12-18T11:13:54.577504+09:00",
-  "count": 132,
+  "generated_at": "2026-12-19T01:50:25.728144+09:00",
+  "count": 131,
   "webinars": [
-    {
-      "source": "dubiz",
-      "title": "전장 EMC·PoC Technical Support 노이즈 분석·필터 설계부터 시뮬레이션·실측 검증까지",
-      "url": "https://dubiz.co.kr/Event/539",
-      "start_kst": "2026-10-19T14:00:00+09:00",
-      "end_kst": "2026-10-19T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://dubiz.co.kr/Event/539",
-      "description": "",
-      "thumbnail": "https://files.dubiz.co.kr/userfiles/images/file1790689088827.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "dubiz-aa049de7beb1"
-    },
-    {
-      "source": "e4ds",
-      "title": "산업 및 자동차 애플리케이션을 위한 차세대 MOSFET, IGBT & IPM 솔루션",
-      "url": "https://www.e4ds.com/webinar_detail.asp?idx=1030",
-      "start_kst": "2026-10-20T00:00:00+09:00",
-      "end_kst": null,
-      "host": "",
-      "register_url": "https://www.e4ds.com/webinar_detail.asp?idx=1030",
-      "description": "",
-      "thumbnail": "https://cdn.e4ds.com/uploads/2026-09-09/27583605e3ebe1b8.jpeg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "e4ds-2af2ec7d1787"
-    },
     {
       "source": "dubiz",
       "title": "AW 2027 베스트 솔루션 데이 4탄 : 스마트물류 [카덱스코리아, 오토스토어시스템]",
@@ -1821,7 +1789,7 @@
       "end_kst": "2026-12-14T16:00:00+09:00",
       "host": "피플그로쓰컨설팅",
       "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=659",
-      "description": "발표자: 오성호 대표(피플그로쓰컨설팅)\n줌라이브 방송은 인원 제한이 있습니다. 방송 1시간 전 활성화되는 참여하기 버튼 누르시면 참여 가능합니다. 메일로도 줌 링크 보내드렸습니다. 인원 초과로 줌 방송 참여가 어려울 경우 링크 에서 유튜브로 참여 가능합니다.(단, 유튜브로 들을 경우 질문 및 설문 참여 불가, 참여는 2시 40분 이후) 제조 현장과 컨설팅 현장에서 쌓은 경험은 그대로 한 권의 책이 될 수 있다. AX 시대에 기업의 암묵지와 전문가가 지식을 책으로 정리하는 방법을, 직접 개발한 PG 북스튜디오 화면으로 보여 드린다. 기획서와 목차에서 시작해 자료 점검, 원고, 표지와 전자책 파일까지 한 권이 완성되는 흐름을 짚는다. 그리고 AI와 함께 도서 집필을 할 때 저자가 끝까지 붙잡아야 할 것, 곧 독자에게 전하고 싶은 저자만의 이야기를 함",
+      "description": "발표자: 오성호 대표(피플그로쓰컨설팅)\n제조 현장과 컨설팅 현장에서 쌓은 경험은 그대로 한 권의 책이 될 수 있다. AX 시대에 기업의 암묵지와 전문가가 지식을 책으로 정리하는 방법을, 직접 개발한 PG 북스튜디오 화면으로 보여 드린다. 기획서와 목차에서 시작해 자료 점검, 원고, 표지와 전자책 파일까지 한 권이 완성되는 흐름을 짚는다. 그리고 AI와 함께 도서 집필을 할 때 저자가 끝까지 붙잡아야 할 것, 곧 독자에게 전하고 싶은 저자만의 이야기를 함께 이야기한다.",
       "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/RQLL1136054426.jpg",
       "tags": [],
       "registered": true,
@@ -2024,7 +1992,7 @@
       "host": "",
       "register_url": "https://chontv.com/event/1305",
       "description": "",
-      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_88a3152a098f56526f1d446b206d0837.jpg?u=1797556174",
+      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_83a83b96915df98a3be238c32edb279c.jpg?u=1797570094",
       "tags": [],
       "registered": false,
       "prizes": [],
@@ -2186,6 +2154,24 @@
       "prizes": [],
       "prize_images": [],
       "id": "e4ds-9d8aa31a4c20"
+    },
+    {
+      "source": "talkit",
+      "title": "2027년 에이전트 코딩, 하네스와 평가의 시대가 온다. [박준성 회장/한국소프트웨어기술진흥협회]",
+      "url": "https://talkit.tv/main/events/3761",
+      "start_kst": "2027-01-06T14:00:00+09:00",
+      "end_kst": "2027-01-06T15:00:00+09:00",
+      "host": "",
+      "register_url": "https://talkit.tv/main/events/3761",
+      "description": "",
+      "thumbnail": "",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://talkit.tv/userfiles/images/file1797601147805.jpg"
+      ],
+      "id": "talkit-f2ecbf92b182"
     },
     {
       "source": "e4ds",
