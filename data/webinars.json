@@ -1,41 +1,7 @@
 {
-  "generated_at": "2026-12-19T11:10:36.298545+09:00",
-  "count": 131,
+  "generated_at": "2026-12-20T00:55:25.339563+09:00",
+  "count": 129,
   "webinars": [
-    {
-      "source": "dubiz",
-      "title": "AW 2027 베스트 솔루션 데이 4탄 : 스마트물류 [카덱스코리아, 오토스토어시스템]",
-      "url": "https://dubiz.co.kr/Event/517",
-      "start_kst": "2026-10-20T13:30:00+09:00",
-      "end_kst": "2026-10-20T14:30:00+09:00",
-      "host": "",
-      "register_url": "https://dubiz.co.kr/Event/517",
-      "description": "",
-      "thumbnail": "https://files.dubiz.co.kr/userfiles/images/file1787586055965.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "dubiz-e0d070c73558"
-    },
-    {
-      "source": "talkit",
-      "title": "데이터 가치를 높여 AX 시대를 여는 히든 레이어 AIDesigner tab",
-      "url": "https://talkit.tv/main/events/3722",
-      "start_kst": "2026-10-20T14:00:00+09:00",
-      "end_kst": "2026-10-20T15:00:00+09:00",
-      "host": "캐드앤그래픽스",
-      "register_url": "https://talkit.tv/main/events/3722",
-      "description": "발표자: 에픽 강병식 전문위원, 피도텍 최병열 연구위원\n데이터로부터 인사이트를 얻어내는 역량이 여러분의 가치를 결정합니다. AX 시대, 데이터의 가치는 어느 때보다 높아지고 있습니다. 하지만 현실의 엔지니어링 현장은 여전히 장벽에 막혀 있습니다. AIDesigner tab은 이러한 엔지니어링 비효율을 제거하여, 복잡한 전처리부터 최적 의사결정까지 한 번에 연결하는 데이터 기반 솔루션을 제공합니다.",
-      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/ICAW0956817099.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://talkit.tv/userfiles/images/file1789032939360.jpg"
-      ],
-      "id": "talkit-b789362e2170"
-    },
     {
       "source": "ddtube",
       "title": "오픈 테크넷 서밋(Open Technet Summit) 2026 Online",
