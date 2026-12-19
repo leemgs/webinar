@@ -81,6 +81,8 @@ const state = {
   cursor: kstMonthOf(new Date()), // calendar month shown (KST): { y, m (0-based) }
   activeSources: new Set(Object.keys(SOURCES)),
   activePrizes: new Set(), // empty = no prize filter
+  query: "", // 키워드 검색어 (제목·주최·태그·출처명)
+  upcomingOnly: false, // 목록 뷰에서 지난 웨비나 숨기기
   // dashboard: month picked per card ("" = all months), kept in the URL
   periodMonth: Object.fromEntries(
     [["site", "month"], ["tech", "tech-month"]].map(([card, param]) => [card, new URLSearchParams(location.search).get(param) || ""])),
@@ -122,6 +124,13 @@ function fmtDateTime(iso) {
   return `${k.m + 1}월 ${k.d}일 (${WEEKDAYS[k.wd]}) ${fmtTime(iso)}`;
 }
 
+function matchesQuery(w) {
+  if (!state.query) return true;
+  const haystack = [w.title, w.host, (w.tags || []).join(" "), SOURCES[w.source]?.name || w.source, w.source]
+    .join(" ").toLocaleLowerCase();
+  return haystack.includes(state.query);
+}
+
 function passesFilter(w) {
   if (!state.activeSources.has(w.source)) return false;
   if (state.activePrizes.size > 0) {
@@ -130,7 +139,7 @@ function passesFilter(w) {
     for (const t of state.activePrizes) if (types.has(t)) hit = true;
     if (!hit) return false;
   }
-  return true;
+  return matchesQuery(w);
 }
 
 function visibleWebinars() {
@@ -141,11 +150,26 @@ function visibleWebinars() {
 function renderFilters() {
   const srcBox = $("#source-filters");
   srcBox.innerHTML = "";
+  const allSources = Object.keys(SOURCES);
+  const allOn = state.activeSources.size === allSources.length;
+  const allChip = document.createElement("button");
+  allChip.type = "button";
+  allChip.className = "chip all-chip" + (allOn ? " active" : "");
+  allChip.textContent = "전체";
+  if (allOn) allChip.style.background = "var(--accent)";
+  allChip.setAttribute("aria-pressed", allOn ? "true" : "false");
+  allChip.title = "모든 출처 보기";
+  allChip.onclick = () => {
+    for (const key of allSources) state.activeSources.add(key);
+    render();
+  };
+  srcBox.appendChild(allChip);
   for (const [key, meta] of Object.entries(SOURCES)) {
     const chip = document.createElement("button");
     const on = state.activeSources.has(key);
     chip.className = "chip" + (on ? " active" : " off");
     chip.style.background = on ? SRC_HEX[key] : "";
+    chip.setAttribute("aria-pressed", on ? "true" : "false");
     chip.innerHTML = `<span class="dot"></span>${meta.name}`;
     chip.onclick = () => {
       if (state.activeSources.has(key)) state.activeSources.delete(key);
@@ -238,8 +262,30 @@ function renderCalendar() {
 function renderList() {
   const box = $("#list-view");
   box.innerHTML = "";
-  const items = visibleWebinars()
-    .filter((w) => w.start_kst)
+  const all = visibleWebinars().filter((w) => w.start_kst);
+  const todayKey = dayKey(new Date());
+  const upcomingCount = all.filter((w) => dayKey(parseDate(w.start_kst)) >= todayKey).length;
+  const pastCount = all.length - upcomingCount;
+
+  // 목록 상단 도구모음: 예정/지난 건수 + 지난 웨비나 숨기기 토글
+  const toolbar = document.createElement("div");
+  toolbar.className = "list-toolbar";
+  const summary = document.createElement("span");
+  summary.className = "list-summary";
+  summary.textContent = `예정 ${upcomingCount}개 · 지난 ${pastCount}개`;
+  toolbar.appendChild(summary);
+  if (pastCount > 0) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "list-toggle" + (state.upcomingOnly ? " active" : "");
+    toggle.setAttribute("aria-pressed", state.upcomingOnly ? "true" : "false");
+    toggle.textContent = state.upcomingOnly ? "지난 웨비나 보기" : "지난 웨비나 숨기기";
+    toggle.onclick = () => { state.upcomingOnly = !state.upcomingOnly; render(); };
+    toolbar.appendChild(toggle);
+  }
+  box.appendChild(toolbar);
+
+  const items = (state.upcomingOnly ? all.filter((w) => dayKey(parseDate(w.start_kst)) >= todayKey) : all)
     .sort((a, b) => a.start_kst.localeCompare(b.start_kst));
 
   const groups = {};
@@ -249,7 +295,6 @@ function renderList() {
     (groups[k] = groups[k] || []).push(w);
   }
 
-  const todayKey = dayKey(new Date());
   let anchored = false;
   for (const k of Object.keys(groups).sort()) {
     const wrap = document.createElement("div");
@@ -293,7 +338,9 @@ function renderList() {
     }
     box.appendChild(wrap);
   }
-  if (!items.length) box.innerHTML = '<p class="empty">표시할 웨비나가 없습니다.</p>';
+  if (!items.length) {
+    box.insertAdjacentHTML("beforeend", `<p class="empty">${state.query ? "검색어와 일치하는 웨비나가 없습니다." : (state.upcomingOnly ? "예정된 웨비나가 없습니다." : "표시할 웨비나가 없습니다.")}</p>`);
+  }
 }
 
 // --- dashboard --------------------------------------------------------------
@@ -638,6 +685,65 @@ function gcalLink(w) {
   return `https://calendar.google.com/calendar/render?${p.toString()}`;
 }
 
+function icsEscape(value) {
+  return String(value || "")
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\r?\n/g, "\\n");
+}
+
+// 이 웨비나 하나만 구글 캘린더/아이폰 캘린더에 넣을 수 있도록 최소 ICS 파일을 만든다.
+function icsForWebinar(w) {
+  const s = parseDate(w.start_kst);
+  if (!s) return null;
+  const e = parseDate(w.end_kst) || new Date(s.getTime() + 3600000);
+  const fmtUtc = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  let dtStart = `DTSTART:${fmtUtc(s)}`;
+  let dtEnd = `DTEND:${fmtUtc(e)}`;
+  if (isDateOnly(w.start_kst)) {
+    const day = w.start_kst.slice(0, 10).replace(/-/g, "");
+    const next = new Date(`${w.start_kst.slice(0, 10)}T12:00:00Z`);
+    next.setUTCDate(next.getUTCDate() + 1);
+    dtStart = `DTSTART;VALUE=DATE:${day}`;
+    dtEnd = `DTEND;VALUE=DATE:${next.toISOString().slice(0, 10).replace(/-/g, "")}`;
+  }
+  const desc = [
+    w.host ? `주최: ${w.host}` : "",
+    `신청: ${w.register_url || w.url || ""}`,
+  ].filter(Boolean).join("\n");
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//webinar hub//KO",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    `UID:${icsEscape(w.id || "webinar")}@webinar-hub`,
+    `DTSTAMP:${fmtUtc(new Date())}`,
+    dtStart,
+    dtEnd,
+    `SUMMARY:${icsEscape(`[웨비나] ${w.title}`)}`,
+    `DESCRIPTION:${icsEscape(desc)}`,
+    w.url ? `URL:${w.url}` : "",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].filter(Boolean).join("\r\n") + "\r\n";
+}
+
+function downloadWebinarIcs(w) {
+  const ics = icsForWebinar(w);
+  if (!ics) return;
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `webinar-${w.id || "event"}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function openModal(w) {
   const body = $("#modal-body");
   // 경품 섹션: 텍스트 경품(배지) + 경품 안내 이미지(배너)를 함께 표시, 없으면 안내.
@@ -647,7 +753,7 @@ function openModal(w) {
           ${p.condition ? `<div class="p-cond">${escapeHtml(p.condition)}</div>` : ""}
         </div>`).join("");
   const prizeImgs = (w.prize_images || [])
-    .map((src) => `<img class="prize-img" src="${encodeURI(src)}" alt="${escapeHtml(w.title)} 경품 안내" loading="lazy">`)
+    .map((src) => `<img class="prize-img" src="${escapeHtml(encodeURI(src))}" alt="${escapeHtml(w.title)} 경품 안내" loading="lazy">`)
     .join("");
   const prizeInner = prizeItems || prizeImgs
     ? prizeItems + prizeImgs
@@ -655,24 +761,36 @@ function openModal(w) {
   const prizeHtml = `<div class="modal-prizes"><h4>🎁 경품 정보</h4>${prizeInner}</div>`;
 
   const gcal = gcalLink(w);
+  const hasIcs = !!icsForWebinar(w);
   body.innerHTML = `
     <div class="modal-body">
       <h3>${escapeHtml(w.title)}</h3>
-      ${w.thumbnail ? `<img class="modal-thumb" src="${encodeURI(w.thumbnail)}" alt="${escapeHtml(w.title)} 홍보 이미지" loading="lazy">` : ""}
+      ${w.thumbnail ? `<img class="modal-thumb" src="${escapeHtml(encodeURI(w.thumbnail))}" alt="${escapeHtml(w.title)} 홍보 이미지" loading="lazy">` : ""}
       <div class="modal-row"><span class="k">출처</span><span><span class="src-tag" style="background:${SRC_HEX[w.source] || '#666'}">${SOURCES[w.source]?.name || w.source}</span></span></div>
       <div class="modal-row"><span class="k">일시</span><span>${fmtDateTime(w.start_kst)}</span></div>
       ${w.host ? `<div class="modal-row"><span class="k">주최</span><span>${escapeHtml(w.host)}</span></div>` : ""}
       ${w.registered ? `<div class="modal-row"><span class="k">상태</span><span>✅ 자동 등록됨</span></div>` : ""}
       ${prizeHtml}
       <div class="modal-actions">
-        <a class="btn primary" href="${w.register_url || w.url}" target="_blank" rel="noopener">사이트에서 신청 ↗</a>
-        ${gcal ? `<a class="btn" href="${gcal}" target="_blank" rel="noopener">📅 구글 캘린더 추가</a>` : ""}
+        <a class="btn primary" href="${escapeHtml(w.register_url || w.url || "#")}" target="_blank" rel="noopener">사이트에서 신청 ↗</a>
+        ${gcal ? `<a class="btn" href="${escapeHtml(gcal)}" target="_blank" rel="noopener">📅 구글 캘린더 추가</a>` : ""}
+        ${hasIcs ? `<button class="btn" type="button" id="modal-ics">📥 이 일정 ICS로 저장</button>` : ""}
       </div>
     </div>`;
+  const icsBtn = $("#modal-ics");
+  if (icsBtn) icsBtn.onclick = () => downloadWebinarIcs(w);
+  openModal.lastFocus = document.activeElement;
   $("#modal").classList.remove("hidden");
+  const closeBtn = $("#modal .modal-close");
+  if (closeBtn) closeBtn.focus();
 }
 
-function closeModal() { $("#modal").classList.add("hidden"); }
+function closeModal() {
+  const modal = $("#modal");
+  if (!modal || modal.classList.contains("hidden")) return;
+  modal.classList.add("hidden");
+  if (openModal.lastFocus && typeof openModal.lastFocus.focus === "function") openModal.lastFocus.focus();
+}
 
 // --- ICS subscription help --------------------------------------------------
 function openIcsHelp() {
@@ -716,6 +834,14 @@ function render() {
   renderFilters();
   if (state.view === "calendar") renderCalendar();
   else renderList();
+
+  // 페이지 하단 공통 빈 상태 안내 (필터·검색으로 아무것도 남지 않았을 때)
+  const emptyEl = $("#empty-state");
+  if (emptyEl) {
+    const hasAny = visibleWebinars().length > 0;
+    emptyEl.classList.toggle("hidden", hasAny);
+    emptyEl.textContent = state.query ? "검색어와 일치하는 웨비나가 없습니다." : "표시할 웨비나가 없습니다.";
+  }
 }
 
 // scroll the list so today's (or the nearest upcoming) group is at the top
@@ -748,6 +874,25 @@ function bindEvents() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
   const icsHelp = $("#ics-help");
   if (icsHelp) icsHelp.onclick = (e) => { e.preventDefault(); openIcsHelp(); };
+
+  // 키워드 검색 (달력·목록 페이지에만 있음)
+  const search = $("#webinar-search");
+  const clearBtn = $("#webinar-search-clear");
+  if (search) {
+    search.addEventListener("input", () => {
+      state.query = search.value.trim().toLocaleLowerCase();
+      if (clearBtn) clearBtn.hidden = search.value.length === 0;
+      render();
+    });
+  }
+  if (clearBtn) {
+    clearBtn.onclick = () => {
+      if (search) { search.value = ""; search.focus(); }
+      state.query = "";
+      clearBtn.hidden = true;
+      render();
+    };
+  }
 }
 
 async function load() {

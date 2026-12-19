@@ -16,7 +16,7 @@ from html import escape
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-ASSET_VERSION = 17  # bump to bust browser caches of assets/app.js, site.js + style.css
+ASSET_VERSION = 18  # bump to bust browser caches of assets/app.js, site.js + style.css
 
 # (key, menu label, page title, description)
 VIEWS = [
@@ -43,6 +43,11 @@ FILTERS = """
       <div class="filters">
         <div id="source-filters" class="chip-group" aria-label="출처 필터"></div>
         <div id="prize-filters" class="chip-group" aria-label="경품 필터"></div>
+      </div>
+      <div class="search-row">
+        <label class="visually-hidden" for="webinar-search">웨비나 검색</label>
+        <input id="webinar-search" type="search" placeholder="웨비나 제목·주최·태그 검색 (예: AI, 보안, IBM)" autocomplete="off" />
+        <button type="button" id="webinar-search-clear" aria-label="검색어 지우기" hidden>✕</button>
       </div>"""
 
 SECTIONS = {
@@ -88,6 +93,8 @@ def page(view: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} · 웨비나 허브</title>
   <meta name="description" content="{escape(desc)} (올쇼TV, 쉐어드IT, DD튜브, e4ds, 토크아이티, 두비즈, CLOIT:ON, 채널온TV, ZDNet, 캐드앤그래픽스)" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="{root}assets/style.css?v={ASSET_VERSION}" />
   <!-- access-code gate: runs before the body renders (see assets/site.js) -->
   <script src="{root}assets/site.js?v={ASSET_VERSION}"></script>
