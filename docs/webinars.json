@@ -1,26 +1,7 @@
 {
-  "generated_at": "2026-12-20T00:55:25.339563+09:00",
-  "count": 129,
+  "generated_at": "2026-12-20T10:58:45.852923+09:00",
+  "count": 128,
   "webinars": [
-    {
-      "source": "ddtube",
-      "title": "오픈 테크넷 서밋(Open Technet Summit) 2026 Online",
-      "url": "https://www.ddtube.co.kr/d2113/",
-      "start_kst": "2026-10-21T10:00:00+09:00",
-      "end_kst": "2026-10-21T15:45:00+09:00",
-      "host": "",
-      "register_url": "https://www.ddtube.co.kr/d2113/",
-      "description": "",
-      "thumbnail": "https://www.ddtube.co.kr/wp-content/uploads/2026/09/2560-1440-3-1024x576.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://www.ddtube.co.kr/wp-content/uploads/2026/09/261021_event.jpg",
-        "https://www.ddtube.co.kr/wp-content/uploads/2025/12/참여방법_Purple2.jpg"
-      ],
-      "id": "ddtube-ad081174f370"
-    },
     {
       "source": "dubiz",
       "title": "INSIGHT CONNECT 2026×AMXPO AX FACTORY: AI가 재정의 하는 제조의 미래",
