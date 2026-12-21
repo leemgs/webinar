@@ -1,41 +1,7 @@
 {
-  "generated_at": "2026-12-21T11:08:46.790537+09:00",
-  "count": 123,
+  "generated_at": "2026-12-22T05:17:51.072583+09:00",
+  "count": 122,
   "webinars": [
-    {
-      "source": "chontv",
-      "title": "AI 시대의 인프라 경제학",
-      "url": "https://chontv.com/event/1282",
-      "start_kst": "2026-10-22T14:00:00+09:00",
-      "end_kst": "2026-10-22T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://chontv.com/event/1282",
-      "description": "",
-      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_8439ddb994cfe8ef8d1918d08bb4214e.png?u=1788828360",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "chontv-102720c4d8ee"
-    },
-    {
-      "source": "talkit",
-      "title": "AI 시대의 스마트 오피스는 무엇이 다른가? feat. 차세대 스마트 오피스 현장투어 [로지텍]",
-      "url": "https://talkit.tv/main/events/3732",
-      "start_kst": "2026-10-22T14:00:00+09:00",
-      "end_kst": "2026-10-22T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://talkit.tv/main/events/3732",
-      "description": "",
-      "thumbnail": "",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://talkit.tv/userfiles/images/file1791229266333.jpg"
-      ],
-      "id": "talkit-1eba9bcb89f0"
-    },
     {
       "source": "talkit",
       "title": "제조 AX를 이끄는 피지컬 AI와 CAE의 미래",
@@ -1951,6 +1917,22 @@
         "https://talkit.tv/userfiles/images/file1796221692318.jpg"
       ],
       "id": "talkit-1919e1b7d471"
+    },
+    {
+      "source": "dubiz",
+      "title": "AI 기반 5G-A 융합서비스 테스트베드 기술 교류회",
+      "url": "https://dubiz.co.kr/Event/573",
+      "start_kst": "2026-12-23T14:00:00+09:00",
+      "end_kst": "2026-12-23T15:00:00+09:00",
+      "host": "",
+      "register_url": "https://dubiz.co.kr/Event/573",
+      "description": "",
+      "thumbnail": "https://files.dubiz.co.kr/userfiles/images/file1797851726408.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [],
+      "id": "dubiz-b42cb20acfb3"
     },
     {
       "source": "talkit",
