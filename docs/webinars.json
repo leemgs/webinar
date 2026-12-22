@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T12:58:48.914708+09:00",
-  "count": 123,
+  "generated_at": "2026-12-23T03:16:16.645766+09:00",
+  "count": 125,
   "webinars": [
     {
       "source": "talkit",
@@ -1924,10 +1924,10 @@
       "url": "https://www.allshowtv.com/detail.html?idx=1779",
       "start_kst": "2026-12-22T15:00:00+09:00",
       "end_kst": "2026-12-22T16:00:00+09:00",
-      "host": "",
+      "host": "테이텀시큐리티",
       "register_url": "https://www.allshowtv.com/detail.html?idx=1779",
       "description": "",
-      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/12/07/main_07094157579390.jpg",
+      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/12/07/main_07094157054842.jpg",
       "tags": [],
       "registered": false,
       "prizes": [],
@@ -1969,6 +1969,24 @@
         "https://talkit.tv/userfiles/images/file1795617928930.jpg"
       ],
       "id": "talkit-ed8b8d5f3674"
+    },
+    {
+      "source": "allshowtv",
+      "title": "AI가 재편한 2026, AX가 이끌 2027: AI 시장의 변화와 전망, 그리고 기업의 대응 전략",
+      "url": "https://www.allshowtv.com/detail.html?idx=1782",
+      "start_kst": "2026-12-29T14:00:00+09:00",
+      "end_kst": "2026-12-29T15:00:00+09:00",
+      "host": "",
+      "register_url": "https://www.allshowtv.com/detail.html?idx=1782",
+      "description": "",
+      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/12/17/main_17111522806730.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://img.etnews.com/allshowtv/tmp_upload/2026/12/17/main_17111522653614.jpg"
+      ],
+      "id": "allshowtv-bd685077e19c"
     },
     {
       "source": "talkit",
@@ -2121,6 +2139,24 @@
         "https://talkit.tv/userfiles/images/file1796917508829.jpg"
       ],
       "id": "talkit-36ba05e87fe6"
+    },
+    {
+      "source": "talkit",
+      "title": "AI 코딩을 넘어 Governed Software Factory로: 금융·제조 AI Agent 구축 사례 [GitLab, 플래티어]",
+      "url": "https://talkit.tv/main/events/3762",
+      "start_kst": "2027-01-15T14:00:00+09:00",
+      "end_kst": "2027-01-15T15:00:00+09:00",
+      "host": "",
+      "register_url": "https://talkit.tv/main/events/3762",
+      "description": "",
+      "thumbnail": "",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://talkit.tv/userfiles/images/file1797953353637.jpg"
+      ],
+      "id": "talkit-11ee1a5ab345"
     },
     {
       "source": "e4ds",
