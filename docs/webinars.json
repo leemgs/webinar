@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T03:16:16.645766+09:00",
-  "count": 125,
+  "generated_at": "2026-12-24T02:58:03.329969+09:00",
+  "count": 126,
   "webinars": [
     {
       "source": "talkit",
@@ -2071,6 +2071,22 @@
       "prizes": [],
       "prize_images": [],
       "id": "e4ds-b69a55606d90"
+    },
+    {
+      "source": "chontv",
+      "title": "AI 시대의 비즈니스 연속성을 위한 데이터 보안과 사이버 복원력 전략",
+      "url": "https://chontv.com/event/1314",
+      "start_kst": "2027-01-12T14:00:00+09:00",
+      "end_kst": "2027-01-12T15:00:00+09:00",
+      "host": "",
+      "register_url": "https://chontv.com/event/1314",
+      "description": "",
+      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_033c99a41734a595183608395d68d871.png?u=1797955359",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [],
+      "id": "chontv-d8cc9add929a"
     },
     {
       "source": "ddtube",
