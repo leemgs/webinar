@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T12:17:50.251622+09:00",
-  "count": 126,
+  "generated_at": "2026-12-25T02:46:29.876648+09:00",
+  "count": 127,
   "webinars": [
     {
       "source": "talkit",
@@ -2205,6 +2205,24 @@
       "prizes": [],
       "prize_images": [],
       "id": "e4ds-c0cd730e6976"
+    },
+    {
+      "source": "cadgraphics",
+      "title": "[신년특집방송] 엔지니어링 업계 트렌드와 AI 에이전트 시대 2027 전망",
+      "url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=661",
+      "start_kst": "2027-01-25T16:00:00+09:00",
+      "end_kst": "2027-01-25T17:00:00+09:00",
+      "host": "디지털지식연구소, 한국건설기술연구원",
+      "register_url": "https://www.cadgraphics.co.kr/newsview.php?pages=tv&sub=tv01&catecode=&num=661",
+      "description": "발표자: 조형식 대표(디지털지식연구소), 강태욱 전문위원(한국건설기술연구원)\n신년특집방송 - 엔지니어링 업계 트렌드와 AI 에이전트 시대 2027 전망 캐드앤그래픽스가 2026년 12월로 창간 33주년을 맞았다. 이번 방송은 캐드앤그래픽스 신년 특집방송으로, CNG TV 기획 및 진행을 맡고 있는 전문 위원들과 함께 생성형 AI와 AI 에이전트가 산업에 미친 영향과 제조, 건축 분야의 트렌드를 정리하고, AI의 시대에 엔지니어는 어떻게 살아남을 수 있을지에 대해 함께 고민해 보는 시간을 가지고자 한다.",
+      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/ZYEU1221028684.jpg",
+      "tags": [],
+      "registered": true,
+      "prizes": [],
+      "prize_images": [
+        "https://www.cadgraphics.co.kr/UPLOAD/editor/2026/11/25/202611515410wK6HvnBdpZ_editor_image.jpg"
+      ],
+      "id": "cadgraphics-197f32b6d3aa"
     },
     {
       "source": "e4ds",
