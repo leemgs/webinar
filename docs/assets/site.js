@@ -3,16 +3,18 @@
 // initAuth() shows a code prompt until the visitor unlocks the site; unlock()
 // hashes the typed code with SHA-256 in the browser and compares it with the
 // digest(s) in config/access.json — `digest` is one hash or a list of them,
-// one per valid code. A match is remembered in sessionStorage (this tab only)
-// with the config version and the matched digest, so bumping `version` asks
-// everyone for the code again, and removing a digest revokes that code.
+// one per valid code. A match is remembered in localStorage under one shared key
+// so every project on leemgs.github.io (same origin) stays unlocked after a single
+// code entry, even after the browser is closed and reopened; removing the digest
+// from access.json revokes that code (and its stored grant) automatically.
 //
 // ⚠️ This is a light access restriction for a static site, NOT a security
 // boundary: the digest, the data (webinars.json) and every page are public
 // files, and the check runs in the visitor's browser. Never protect sensitive
 // information with it.
 
-const ACCESS_KEY = "webinar-hub-access";
+const ACCESS_KEY = "webinar-hub-access";          // legacy per-tab key
+const SHARED_KEY = "leemgs_pages_access_v1";     // shared across leemgs.github.io pages (localStorage)
 // config/access.json sits next to assets/, whichever page loaded this script
 const ACCESS_URL = new URL("../config/access.json", document.currentScript.src).href;
 
@@ -37,12 +39,17 @@ async function sha256Hex(text) {
 }
 
 function readGrant() {
-  try { return JSON.parse(sessionStorage.getItem(ACCESS_KEY) || "null"); } catch { return null; }
+  try { const v = localStorage.getItem(SHARED_KEY); if (v) return String(v).toLowerCase(); } catch { /* storage blocked */ }
+  try { const s = sessionStorage.getItem(SHARED_KEY); if (s) return String(s).toLowerCase(); } catch { /* storage blocked */ }
+  return null;
 }
 
-function writeGrant(cfg, digest) {
+function writeGrant(digest) {
+  const d = String(digest || "").toLowerCase();
   try {
-    sessionStorage.setItem(ACCESS_KEY, JSON.stringify({ version: cfg.version, digest }));
+    localStorage.setItem(SHARED_KEY, d);
+    sessionStorage.setItem(SHARED_KEY, d);
+    sessionStorage.setItem(ACCESS_KEY, JSON.stringify({ digest: d }));
   } catch { /* storage blocked (e.g. private mode): unlocked for this page view only */ }
 }
 
@@ -50,7 +57,7 @@ function writeGrant(cfg, digest) {
 const digestsOf = (cfg) => [].concat(cfg.digest || []).map((d) => String(d).toLowerCase());
 
 const isGranted = (grant, cfg) =>
-  !!grant && grant.version === cfg.version && digestsOf(cfg).includes(grant.digest);
+  !!grant && digestsOf(cfg).includes(String(grant).toLowerCase());
 
 let resolveUnlocked;
 // app.js waits on this before loading data and rendering
@@ -68,7 +75,7 @@ async function unlock(code) {
   const cfg = await loadAccessConfig();
   const typed = await sha256Hex(String(code || "").trim());
   if (!digestsOf(cfg).includes(typed)) return false;
-  writeGrant(cfg, typed);
+  writeGrant(typed);
   openSite();
   return true;
 }
