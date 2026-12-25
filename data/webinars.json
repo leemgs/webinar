@@ -1,43 +1,7 @@
 {
-  "generated_at": "2026-12-25T12:09:12.671739+09:00",
-  "count": 127,
+  "generated_at": "2026-12-26T02:42:04.635294+09:00",
+  "count": 125,
   "webinars": [
-    {
-      "source": "talkit",
-      "title": "제조 AX를 이끄는 피지컬 AI와 CAE의 미래",
-      "url": "https://talkit.tv/main/events/3626",
-      "start_kst": "2026-10-26T16:00:00+09:00",
-      "end_kst": "2026-10-26T17:00:00+09:00",
-      "host": "인하대, 브이이엔지",
-      "register_url": "https://talkit.tv/main/events/3626",
-      "description": "발표자: 주승환 교수(인하대), 박준 CTO(브이이엔지)\nCAE와 AI 융합, 가상제품개발 등이 제조 엔지니어링 업계의 화두가 되고 있다. 이번 방송은 11월 20일 수원컨벤션센터에서 개최되는 CAE 컨퍼런스 2026의 프리뷰 방송으로 반도체 분야의 트렌드와 CAE 소프트웨어의 방향성과 향후 전망에 대해 소개한다. 또한 가상제품개발에서 디지털 트윈과 AI의 접목으로 변화해 나가는 시뮬레이션 기술 트렌드와 AI 에이전트 적용 사례에 대해서도 다루어볼 예정이다.",
-      "thumbnail": "https://www.cadgraphics.co.kr/UPLOAD/cngtv/RSXF1018467954.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://talkit.tv/userfiles/images/file179279266070.jpg"
-      ],
-      "id": "talkit-659bd5534e18"
-    },
-    {
-      "source": "sharedit",
-      "title": "중소기업을 위한 CrowdStrike Falcon® Platform 도입 가이드",
-      "url": "https://webinar.sharedit.co.kr/posts/36031",
-      "start_kst": "2026-10-27T00:00:00+09:00",
-      "end_kst": null,
-      "host": "CrowdStrike · 인성디지탈",
-      "register_url": "https://webinar.sharedit.co.kr/posts/36031",
-      "description": "",
-      "thumbnail": "",
-      "tags": [
-        "manual"
-      ],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "sharedit-adcf3d99bf4c"
-    },
     {
       "source": "allshowtv",
       "title": "AI 서비스 성능 개선, GPU 부터 더 사야할까?",
