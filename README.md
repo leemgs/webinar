@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="webinar logo" width="100%">
+</p>
+
 # webinar
 
 국내 IT 웨비나를 **매일 자동으로 수집·등록**하고, **사용자가 지정한 구글 계정
