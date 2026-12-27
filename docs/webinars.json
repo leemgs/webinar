@@ -1,59 +1,7 @@
 {
-  "generated_at": "2026-12-27T11:35:32.991483+09:00",
-  "count": 124,
+  "generated_at": "2026-12-28T02:28:45.277075+09:00",
+  "count": 121,
   "webinars": [
-    {
-      "source": "dubiz",
-      "title": "[AEROTEC 2026 인사이트 리뷰 웨비나] 우주항공 비즈니스의 미래, 현장의 열기를 넘어 실전 전략으로 항해하다",
-      "url": "https://dubiz.co.kr/Event/542",
-      "start_kst": "2026-10-28T14:00:00+09:00",
-      "end_kst": "2026-10-28T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://dubiz.co.kr/Event/542",
-      "description": "",
-      "thumbnail": "https://files.dubiz.co.kr/userfiles/images/file179025588637.jpg",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "dubiz-8e5c057c8f57"
-    },
-    {
-      "source": "talkit",
-      "title": "생성형 AI를 넘어 Agentic Analytics로, 신뢰할 수 있는 AI 데이터 분석 [코오롱베니트, SAS코리아]",
-      "url": "https://talkit.tv/main/events/3735",
-      "start_kst": "2026-10-28T14:00:00+09:00",
-      "end_kst": "2026-10-28T15:00:00+09:00",
-      "host": "",
-      "register_url": "https://talkit.tv/main/events/3735",
-      "description": "",
-      "thumbnail": "",
-      "tags": [],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [
-        "https://talkit.tv/userfiles/images/file179129544158.jpg"
-      ],
-      "id": "talkit-f3c58757ac66"
-    },
-    {
-      "source": "sharedit",
-      "title": "바이브 코딩에서 바이브 모델링으로 — OutSystems로 만나는 개발 혁신과 WMS",
-      "url": "https://www.sharedit.co.kr/posts?post_type_id=4",
-      "start_kst": "2026-10-29T00:00:00+09:00",
-      "end_kst": null,
-      "host": "OutSystems · 에코레트리 · 플래닛",
-      "register_url": "https://www.sharedit.co.kr/posts?post_type_id=4",
-      "description": "",
-      "thumbnail": "",
-      "tags": [
-        "manual"
-      ],
-      "registered": false,
-      "prizes": [],
-      "prize_images": [],
-      "id": "sharedit-3b55e479ef14"
-    },
     {
       "source": "cloit",
       "title": "'AgentGo Guard'로 완성하는 AI 거버넌스",
