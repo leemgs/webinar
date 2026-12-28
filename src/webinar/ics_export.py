@@ -34,11 +34,29 @@ def _dt_lines(w: Webinar, end_kst: str) -> list[str]:
 
 def _escape(text: str) -> str:
     return (
-        text.replace("\\", "\\\\")
+        text.replace("\r\n", "\n").replace("\r", "\n")
+        .replace("\\", "\\\\")
         .replace(";", "\\;")
         .replace(",", "\\,")
         .replace("\n", "\\n")
     )
+
+
+def _fold(line: str) -> str:
+    """Fold at 75 UTF-8 octets, without splitting a Unicode character."""
+    parts = []
+    part = ""
+    size = 0
+    for char in line:
+        width = len(char.encode("utf-8"))
+        if size + width > 75:
+            parts.append(part)
+            part = " "
+            size = 1
+        part += char
+        size += width
+    parts.append(part)
+    return "\r\n".join(parts)
 
 
 def _event_lines(w: Webinar, stamp: str) -> list[str]:
@@ -61,14 +79,14 @@ def _event_lines(w: Webinar, stamp: str) -> list[str]:
 
     lines = [
         "BEGIN:VEVENT",
-        f"UID:{w.id}@webinar",
+        f"UID:{_escape(w.id)}@webinar",
         f"DTSTAMP:{stamp}",
         *_dt_lines(w, end_kst),
         f"SUMMARY:{_escape('[웨비나] ' + w.title)}",
         f"DESCRIPTION:{desc}",
     ]
-    if w.url:
-        lines.append(f"URL:{_escape(w.url)}")
+    if w.url and not any(c in w.url for c in "\r\n"):
+        lines.append(f"URL:{w.url}")
     lines.append("END:VEVENT")
     return lines
 
@@ -92,8 +110,8 @@ def export(path=None) -> str:
     out.append("END:VCALENDAR")
 
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
-    text = "\r\n".join(out) + "\r\n"
-    with open(path, "w", encoding="utf-8") as f:
+    text = "\r\n".join(_fold(line) for line in out) + "\r\n"
+    with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)
     log.info("wrote ICS feed with %d events -> %s", len(webinars), path)
     return text

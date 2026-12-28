@@ -224,6 +224,7 @@ python scripts/get_google_token.py     # 브라우저가 열리며 동의 → �
 > 인증 설정이 번거로우면 캘린더 동기화를 건너뛰고, 게시된 `webinars.ics` 를
 > 구글 캘린더 **"기타 캘린더 → URL로 추가"** 에 붙여 구독해도 됩니다:
 > `https://leemgs.github.io/webinar/webinars.ics`
+> ICS 피드는 UTF-8 75바이트 줄 접기와 CRLF 줄바꿈을 사용하여 긴 한글 제목 및 설명을 보존합니다.
 
 ### 원하는 구글 계정 지정 / 여러 계정에 동시 sync — `config/google.yaml`
 
