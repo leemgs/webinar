@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T13:47:46.782672+09:00",
-  "count": 116,
+  "generated_at": "2026-12-30T03:46:54.733856+09:00",
+  "count": 117,
   "webinars": [
     {
       "source": "ddtube",
@@ -1756,10 +1756,10 @@
       "url": "https://www.allshowtv.com/detail.html?idx=1782",
       "start_kst": "2026-12-29T14:00:00+09:00",
       "end_kst": "2026-12-29T15:00:00+09:00",
-      "host": "",
+      "host": "오케스트로",
       "register_url": "https://www.allshowtv.com/detail.html?idx=1782",
       "description": "",
-      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/12/17/main_17111522806730.jpg",
+      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/12/17/main_17111522375422.jpg",
       "tags": [],
       "registered": false,
       "prizes": [],
@@ -1901,6 +1901,24 @@
         "https://talkit.tv/userfiles/images/file1795526697315.jpg"
       ],
       "id": "talkit-094503913d43"
+    },
+    {
+      "source": "allshowtv",
+      "title": "어떻게 AI에이전트의 권한을 통제할 것인가: 비인간 아이덴티티(NHI)와 금융 보안의 새로운 사각지대",
+      "url": "https://www.allshowtv.com/detail.html?idx=1787",
+      "start_kst": "2027-01-14T10:30:00+09:00",
+      "end_kst": "2027-01-14T11:30:00+09:00",
+      "host": "",
+      "register_url": "https://www.allshowtv.com/detail.html?idx=1787",
+      "description": "",
+      "thumbnail": "https://img.etnews.com/allshowtv/tmp_upload/2026/12/24/main_24144936168951.jpg",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://img.etnews.com/allshowtv/tmp_upload/2026/12/24/main_24154024637195.jpg"
+      ],
+      "id": "allshowtv-518198ed2e97"
     },
     {
       "source": "e4ds",
