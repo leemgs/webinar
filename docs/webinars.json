@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T12:35:15.886366+09:00",
-  "count": 117,
+  "generated_at": "2026-12-31T03:29:39.377940+09:00",
+  "count": 119,
   "webinars": [
     {
       "source": "ddtube",
@@ -1989,6 +1989,22 @@
       "id": "e4ds-05ef03cf3e7f"
     },
     {
+      "source": "chontv",
+      "title": "기술 지원 공백과 공급망 보안 위협에 대처하라 커뮤니티 Rancher에서 엔터프라이즈 Prime으로 도약",
+      "url": "https://chontv.com/event/1315",
+      "start_kst": "2027-01-20T14:00:00+09:00",
+      "end_kst": "2027-01-20T15:00:00+09:00",
+      "host": "",
+      "register_url": "https://chontv.com/event/1315",
+      "description": "",
+      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_d5a594d9aa3b50521114955b8f8064db.png?u=1798008804",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [],
+      "id": "chontv-822ff589b46e"
+    },
+    {
       "source": "e4ds",
       "title": "SDV 시대의 엣지 커넥티비티: 카메라와 디스플레이 연결을 위한 개방형 표준 ASA Motion Link(ASA-ML)",
       "url": "https://www.e4ds.com/webinar_detail.asp?idx=1048",
@@ -2003,6 +2019,22 @@
       "prizes": [],
       "prize_images": [],
       "id": "e4ds-c0cd730e6976"
+    },
+    {
+      "source": "chontv",
+      "title": "Microsoft 365, Agent 거버넌스와 운영 Update AI Agent의 HR 전략",
+      "url": "https://chontv.com/event/1317",
+      "start_kst": "2027-01-21T14:00:00+09:00",
+      "end_kst": "2027-01-21T15:00:00+09:00",
+      "host": "",
+      "register_url": "https://chontv.com/event/1317",
+      "description": "",
+      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_f7dec9ef78bc600acb8aafe55156b493.png?u=1798583355",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [],
+      "id": "chontv-7810bd94e516"
     },
     {
       "source": "cadgraphics",
