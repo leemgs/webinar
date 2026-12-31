@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T12:44:25.488745+09:00",
-  "count": 119,
+  "generated_at": "2027-01-01T03:39:54.953315+09:00",
+  "count": 120,
   "webinars": [
     {
       "source": "ddtube",
@@ -2005,6 +2005,24 @@
       "id": "chontv-822ff589b46e"
     },
     {
+      "source": "talkit",
+      "title": "수요 변동성과 공급 불확실성 시대, AI로 혁신하는 제조 및 유통기업 SCM [KSTEC, RELEX]",
+      "url": "https://talkit.tv/main/events/3763",
+      "start_kst": "2027-01-20T14:00:00+09:00",
+      "end_kst": "2027-01-20T15:00:00+09:00",
+      "host": "",
+      "register_url": "https://talkit.tv/main/events/3763",
+      "description": "",
+      "thumbnail": "",
+      "tags": [],
+      "registered": false,
+      "prizes": [],
+      "prize_images": [
+        "https://talkit.tv/userfiles/images/file1798641976846.jpg"
+      ],
+      "id": "talkit-065694038b82"
+    },
+    {
       "source": "e4ds",
       "title": "SDV 시대의 엣지 커넥티비티: 카메라와 디스플레이 연결을 위한 개방형 표준 ASA Motion Link(ASA-ML)",
       "url": "https://www.e4ds.com/webinar_detail.asp?idx=1048",
@@ -2022,14 +2040,14 @@
     },
     {
       "source": "chontv",
-      "title": "AI Agent 시대의 Agent 관리 전략 IT는 이제 Agent의 인사팀이다",
+      "title": "AI Agent 시대의 Agent 관리 전략 \"IT는 이제 Agent의 인사팀이다\"",
       "url": "https://chontv.com/event/1317",
       "start_kst": "2027-01-21T14:00:00+09:00",
       "end_kst": "2027-01-21T15:00:00+09:00",
       "host": "",
       "register_url": "https://chontv.com/event/1317",
       "description": "",
-      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_2279e7fc48df75a0f2cfd31d671c07af.png?u=1798688464",
+      "thumbnail": "https://chontv.com/assets/data/event/thumb__event_image_5ab58f78216cf2343270d09db8e3366c.png?u=1798688698",
       "tags": [],
       "registered": false,
       "prizes": [],
