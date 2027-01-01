@@ -827,9 +827,44 @@ function openIcsHelp() {
   }
 }
 
+// Data coverage and date certainty: derived from the same filtered JSON as each view.
+// The date-only bucket is separate from missing/invalid dates, not a confirmed midnight start.
+function renderScheduleOverview() {
+  const view = document.querySelector('#' + state.view + '-view');
+  if (!view) return;
+  let box = document.getElementById('schedule-overview');
+  if (!box) {
+    box = document.createElement('section');
+    box.id = 'schedule-overview';
+    box.className = 'schedule-overview';
+    view.parentNode.insertBefore(box, view);
+  }
+  let records = state.view === 'dashboard' ? state.webinars : visibleWebinars();
+  if (state.view === 'calendar') {
+    records = records.filter(w => monthKey(w.start_kst) === state.cursor.y + '-' + pad(state.cursor.m + 1));
+  }
+  if (state.view === 'list' && state.upcomingOnly) {
+    const today = dayKey(new Date());
+    records = records.filter(w => parseDate(w.start_kst) && dayKey(parseDate(w.start_kst)) >= today);
+  }
+  const rows = [
+    {name: '시간 표시', n: records.filter(w => parseDate(w.start_kst) && !isDateOnly(w.start_kst)).length},
+    {name: '날짜만 표시', n: records.filter(w => parseDate(w.start_kst) && isDateOnly(w.start_kst)).length},
+    {name: '일정 미정', n: records.filter(w => !parseDate(w.start_kst)).length}
+  ];
+  const scope = state.view === 'dashboard' ? '전체 수집 기록' : state.view === 'calendar' ? '선택 월 · 현재 필터' : '현재 목록 조건';
+  box.innerHTML = '<h2>일정 확인 한눈에 보기</h2><p class="schedule-scope">' + scope + ' · ' + records.length + '건</p>' +
+    '<div class="schedule-buckets">' + rows.map((row,i) => '<div class="schedule-bucket"><span>' + row.name +
+      '</span><strong>' + row.n + '건</strong><div class="schedule-track" aria-hidden="true"><span class="bucket-' + i +
+      '" style="width:' + (records.length ? row.n / records.length * 100 : 0) + '%"></span></div></div>').join('') +
+    '</div><ol class="schedule-flow"><li>일정 찾기</li><li>주최 원문에서 일시·참가 조건 확인</li><li>필요 시 캘린더에 추가</li></ol>' +
+    '<p class="schedule-source">근거: <a href="' + ROOT + 'webinars.json">수집 데이터 (JSON)</a> · 날짜만 제공된 일정은 시간 미정으로 별도 집계합니다. 실제 일정과 경품은 각 주최 사이트에서 다시 확인하세요.</p>';
+}
+
 // --- render orchestration ---------------------------------------------------
 function render() {
   // the dashboard is a whole-dataset overview: its page has no source/prize filters
+  renderScheduleOverview();
   if (state.view === "dashboard") return renderDashboard();
   renderFilters();
   if (state.view === "calendar") renderCalendar();
