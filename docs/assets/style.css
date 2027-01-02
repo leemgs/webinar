@@ -497,3 +497,28 @@ a:hover { text-decoration: underline; }
 .editorial-guide li{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;overflow-wrap:anywhere}
 .editorial-guide strong,.editorial-guide li span{display:block}.editorial-guide li span{font-size:.9rem;line-height:1.6;margin-top:.35rem;color:var(--text-muted)}
 .editorial-guide p{margin:.8rem 0 0;font-size:.85rem;line-height:1.5;color:var(--text-muted)}.editorial-guide a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* dashboard timing panel (weekday × hour heatmap, next 14 days) — renderTimingPanel() */
+.timing-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; gap: 8px; min-width: 0; }
+.timing-panel h2 { margin: 0; font-size: 1.05rem; color: var(--text); }
+.timing-panel .tm-h3 { margin: 10px 0 0; font-size: 0.95rem; color: var(--text); }
+.timing-panel .card-sub { margin: 0; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tm-scroll { overflow-x: auto; max-width: 100%; }
+.tm-heat { border-collapse: separate; border-spacing: 3px; font-size: 0.75rem; font-variant-numeric: tabular-nums; min-width: 100%; }
+.tm-heat th { color: var(--text-muted); font-weight: 600; padding: 2px 4px; white-space: nowrap; line-height: 1.2; }
+.tm-heat tbody th { text-align: center; color: var(--text); }
+.tm-cell { min-width: 26px; height: 28px; text-align: center; border-radius: 6px; color: var(--text); font-weight: 700;
+  background: color-mix(in srgb, var(--accent) calc(var(--a) * 100%), color-mix(in srgb, var(--text-muted) 10%, transparent)); }
+.tm-cell.hot { color: #fff; }
+.tm-sum { text-align: center; font-weight: 800; color: var(--text); padding: 0 4px; }
+.tm-days { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; align-items: end; }
+.tm-day { display: grid; grid-template-rows: auto 96px auto; gap: 3px; text-align: center; padding: 3px 1px; border-radius: 6px; border: 2px solid transparent; }
+.tm-day.is-weekend { background: color-mix(in srgb, var(--text-muted) 12%, transparent); }
+.tm-day.is-today { border-color: var(--accent); }
+.tm-day b { font-size: 0.75rem; color: var(--text); min-height: 1em; }
+.tm-day small { font-size: 0.66rem; color: var(--text-muted); line-height: 1.2; }
+.tm-col { display: flex; flex-direction: column-reverse; height: 96px; border-radius: 4px; overflow: hidden;
+  background: color-mix(in srgb, var(--text-muted) 10%, transparent); }
+.tm-col span { display: block; width: 100%; }
+@media (max-width: 480px) { .tm-day { grid-template-rows: auto 72px auto; } .tm-col { height: 72px; } .tm-day small { font-size: 0.6rem; } }

@@ -865,7 +865,7 @@ function renderScheduleOverview() {
 function render() {
   // the dashboard is a whole-dataset overview: its page has no source/prize filters
   renderScheduleOverview();
-  if (state.view === "dashboard") return renderDashboard();
+  if (state.view === "dashboard") { renderDashboard(); renderTimingPanel(); return; }
   renderFilters();
   if (state.view === "calendar") renderCalendar();
   else renderList();
@@ -959,3 +959,80 @@ async function load() {
   bindEvents();
   load();
 });
+
+// --- dashboard: when webinars happen (weekday × start hour) + the next 14 days ---
+// Reads only state.webinars (webinars.json, already loaded). Times are KST via kst().
+function renderTimingPanel() {
+  const view = document.getElementById("dashboard-view");
+  if (!view || !state.webinars.length) return;
+  let box = document.getElementById("timing-panel");
+  if (!box) {
+    box = document.createElement("section");
+    box.id = "timing-panel";
+    box.className = "timing-panel";
+    box.setAttribute("aria-labelledby", "timing-title");
+    view.appendChild(box);
+  }
+  const ROWS = [1, 2, 3, 4, 5, 6, 0]; // 월 … 일 (kst().wd: 0 = 일)
+  const COLS = ["09", "10", "11", "12", "13", "14", "15", "16", "17+"];
+  const colOf = (h) => (h >= 17 ? 8 : h < 9 ? 0 : h - 9);
+  const grid = ROWS.map(() => COLS.map(() => 0));
+  const undated = ROWS.map(() => 0);
+  let timed = 0, dateOnly = 0, noDate = 0;
+  for (const w of state.webinars) {
+    const d = parseDate(w.start_kst);
+    if (!d) { noDate++; continue; }
+    const k = kst(d);
+    const r = ROWS.indexOf(k.wd);
+    if (isDateOnly(w.start_kst)) { undated[r]++; dateOnly++; continue; }
+    grid[r][colOf(k.h)]++; timed++;
+  }
+  const max = Math.max(1, ...grid.flat(), ...undated);
+  let best = { n: 0 };
+  grid.forEach((row, r) => row.forEach((n, c) => { if (n > best.n) best = { n, r, c }; }));
+  const rowSum = (r) => grid[r].reduce((a, b) => a + b, 0) + undated[r];
+  const cell = (n, label) => `<td class="tm-cell${n / max > 0.55 ? " hot" : ""}" style="--a:${(n / max).toFixed(3)}" title="${label}: ${n}건">${n || ""}</td>`;
+  const heat = `
+    <div class="tm-scroll"><table class="tm-heat" aria-describedby="timing-heat-sub">
+      <caption class="sr-only">요일별·시작 시각별 웨비나 건수</caption>
+      <thead><tr><th scope="col">요일</th>${COLS.map((c) => `<th scope="col">${c}시</th>`).join("")}<th scope="col">시간<br>미정</th><th scope="col">합계</th></tr></thead>
+      <tbody>${ROWS.map((wd, r) => `<tr><th scope="row">${WEEKDAYS[wd]}</th>${grid[r].map((n, c) => cell(n, `${WEEKDAYS[wd]} ${COLS[c]}시`)).join("")}${cell(undated[r], `${WEEKDAYS[wd]} 시간 미정`)}<td class="tm-sum">${rowSum(r)}</td></tr>`).join("")}</tbody>
+    </table></div>`;
+
+  // next 14 days (KST), one column per day
+  const now = kst(new Date());
+  const startUtc = Date.UTC(now.y, now.m, now.d);
+  const days = [];
+  for (let i = 0; i < 14; i++) {
+    const t = new Date(startUtc + i * 86400000);
+    const key = ymd(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+    days.push({ key, d: t.getUTCDate(), m: t.getUTCMonth() + 1, wd: t.getUTCDay(), n: 0, bySite: {} });
+  }
+  const byKey = Object.fromEntries(days.map((x) => [x.key, x]));
+  for (const w of state.webinars) {
+    const d = parseDate(w.start_kst);
+    const day = d && byKey[dayKey(d)];
+    if (!day) continue;
+    day.n++;
+    day.bySite[w.source] = (day.bySite[w.source] || 0) + 1;
+  }
+  const dmax = Math.max(1, ...days.map((x) => x.n));
+  const total14 = days.reduce((a, x) => a + x.n, 0);
+  const strip = `
+    <div class="tm-days" role="img" aria-label="오늘부터 14일간 날짜별 웨비나 ${total14}건">${days.map((x, i) => {
+      const segs = Object.entries(x.bySite).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
+        `<span style="height:${(v / dmax) * 100}%;background:${SRC_HEX[k] || "#868e96"}" title="${SOURCES[k]?.name || k} ${v}건"></span>`).join("");
+      return `<div class="tm-day${i === 0 ? " is-today" : ""}${x.wd === 0 || x.wd === 6 ? " is-weekend" : ""}" title="${x.m}/${x.d} (${WEEKDAYS[x.wd]}) ${x.n}건">
+        <b>${x.n || ""}</b><div class="tm-col">${segs}</div><small>${x.d}<br>${WEEKDAYS[x.wd]}</small></div>`;
+    }).join("")}</div>`;
+
+  box.innerHTML = `
+    <span class="editorial-kicker">WHEN</span>
+    <h2 id="timing-title">언제 열리나 — 요일 × 시작 시각</h2>
+    <p class="card-sub" id="timing-heat-sub">전체 수집 ${state.webinars.length}건 중 시간 표기 ${timed}건 · 날짜만 ${dateOnly}건 · 일정 미정 ${noDate}건. 색이 진할수록 많이 열린 시간대입니다.${best.n ? ` 가장 많은 칸: <strong>${WEEKDAYS[ROWS[best.r]]}요일 ${COLS[best.c]}시 (${best.n}건)</strong>.` : ""}</p>
+    ${heat}
+    <h3 class="tm-h3">다가오는 14일</h3>
+    <p class="card-sub">오늘(${now.m + 1}/${now.d})부터 14일간 날짜별 건수 ${total14}건 · 색 = 사이트, 굵은 테두리 = 오늘, 회색 바탕 = 주말</p>
+    ${strip}
+    <p class="schedule-source">근거: <a href="${ROOT}webinars.json">수집 데이터 (JSON)</a>의 start_kst(한국 시간) 산출 · 시작 시각이 00:00인 건은 '시간 미정'으로 따로 셉니다.</p>`;
+}
