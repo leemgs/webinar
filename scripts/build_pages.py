@@ -16,7 +16,7 @@ from html import escape
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-ASSET_VERSION = 20  # bump to bust browser caches of assets/app.js, site.js + style.css
+ASSET_VERSION = 21  # bump to bust browser caches of assets/app.js, site.js + style.css
 
 # (key, menu label, page title, description)
 VIEWS = [
@@ -69,6 +69,34 @@ SECTIONS = {
     "list": """
     <section id="list-view" class="view" aria-label="웨비나 목록"></section>""",
 }
+
+
+READ_GUIDES = {
+    "dashboard": ("통계의 범위를 먼저 확인하세요", [
+        ("전체와 조건", "대시보드는 전체 수집 기록이 기준이며 각 차트의 월·사이트 선택은 해당 차트에만 적용됩니다."),
+        ("건수와 확정 여부", "집계 건수는 수집 기록 수입니다. 시간 표기와 날짜만 있는 건을 구분해 보고 실제 일정은 원문에서 확인하세요."),
+        ("비교에서 일정으로", "날짜 확인은 달력, 제목 검색과 개별 일정 확인은 목록을 이용합니다."),
+    ]),
+    "calendar": ("달력에서 날짜를 정한 뒤 원문을 확인하세요", [
+        ("선택 월", "달력 이동 버튼으로 보는 월을 바꾸고 출처·경품·검색 필터를 적용합니다."),
+        ("날짜와 시간", "날짜만 있는 웨비나는 정확한 시작 시간이 아직 제공되지 않은 기록입니다."),
+        ("참가 조건", "주최 사이트에서 시간·등록 조건을 확인한 후 필요하면 캘린더에 추가하세요."),
+    ]),
+    "list": ("검색과 필터로 필요한 일정만 읽으세요", [
+        ("출처·경품", "출처와 경품 필터, 검색어로 목록을 좁힙니다."),
+        ("예정과 지난 행사", "지난 일정 숨기기와 예정·지난 건수를 확인해 참가 후보를 골라냅니다."),
+        ("원문 검증", "제목을 선택하고 주최 사이트에서 정확한 시간과 참가 조건을 확인하세요."),
+    ]),
+}
+
+
+def read_guide(view: str) -> str:
+    title, cards = READ_GUIDES[view]
+    cells = "".join(f"<li><strong>{escape(a)}</strong><span>{escape(b)}</span></li>" for a, b in cards)
+    return (f'<section class="editorial-guide" aria-label="{escape(title)}">'
+            f'<span class="editorial-kicker">VIEW GUIDE</span><h2>{escape(title)}</h2><ol>{cells}</ol>'
+            '<p>근거: <a href="../webinars.json">수집 데이터</a> · '
+            '<a href="../dashboard/">대시보드</a> · <a href="../calendar/">달력</a> · <a href="../list/">목록</a></p></section>')
 
 
 def page(view: str) -> str:
@@ -132,6 +160,7 @@ def page(view: str) -> str:
       </nav>
 {FILTERS if view != "dashboard" else ""}
     </section>
+    {read_guide(view)}
 {SECTIONS[view]}
 
     <p id="empty-state" class="empty hidden">표시할 웨비나가 없습니다.</p>
